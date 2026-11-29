@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
  * Checks the skill directory against the Agent Skills specification and for broken links between its files.
  */
 class SkillStructureTest {
-  static final Path SKILL = Path.of("jeaf-modeling");
+  static final Path SKILL = Path.of("jeaf-modeling-skill");
 
   static String frontMatterValue( String pFrontMatter, String pKey ) {
     Matcher lMatcher = Pattern.compile("(?m)^" + pKey + ":\\s*(.*)$").matcher(pFrontMatter);
@@ -53,7 +53,7 @@ class SkillStructureTest {
     Pattern lLink = Pattern.compile("\\]\\(([^)\\s]+)\\)");
     List<String> lBroken = new ArrayList<>();
     try (Stream<Path> lFiles = Files.walk(SKILL)) {
-      for (Path lFile : lFiles.filter(p -> p.toString().endsWith(".md")).toList()) {
+      for (Path lFile : lFiles.filter(p -> p.toString().endsWith(".md") && !p.startsWith(SKILL.resolve("evals"))).toList()) {
         Matcher lMatcher = lLink.matcher(Files.readString(lFile, StandardCharsets.UTF_8));
         while (lMatcher.find()) {
           String lTarget = lMatcher.group(1);
@@ -78,7 +78,7 @@ class SkillStructureTest {
     Pattern lExcluded = Pattern.compile("«(" + String.join("|", GenerateReferences.EXCLUDED_STEREOTYPES) + ")»");
     List<String> lFound = new ArrayList<>();
     try (Stream<Path> lFiles = Files.walk(SKILL)) {
-      for (Path lFile : lFiles.filter(p -> p.toString().endsWith(".md")).toList()) {
+      for (Path lFile : lFiles.filter(p -> p.toString().endsWith(".md") && !p.startsWith(SKILL.resolve("evals"))).toList()) {
         String lContent = Files.readString(lFile, StandardCharsets.UTF_8);
         Matcher lMatcher = lExcluded.matcher(lContent);
         while (lMatcher.find()) {

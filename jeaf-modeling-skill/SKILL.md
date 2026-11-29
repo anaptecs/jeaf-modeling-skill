@@ -1,5 +1,5 @@
 ---
-name: jeaf-modeling
+name: jeaf-modeling-skill
 description: Helps with UML modeling in MagicDraw for JEAF Generator and with the MagicDraw plugin JEAF Modeling Assistant (JMA). Use it for questions about UML and MagicDraw in general, about the stereotypes and tagged values of the JEAF Generator Meta Model (JMM, e.g. «POJO», «RESTResource», «OpenAPI3Specification», Bean Validation), about how to model services, REST APIs, OpenAPI, POJOs or Maven projects for JEAF Generator, about check results and error codes of JEAF Generator (e.g. [9219]), about the XMI export and the JEAF Generator Maven plugin, and about the functions of JMA. With the user's permission it can also read the exported XMI files of the model.
 license: Apache-2.0
 compatibility: Reading the model needs Java 11 or higher and a MagicDraw XMI export (Eclipse UML2 XMI) of the model.

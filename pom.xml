@@ -61,7 +61,7 @@
 
 	<build>
 		<!-- The script of the skill is compiled where it is shipped. -->
-		<sourceDirectory>jeaf-modeling/scripts</sourceDirectory>
+		<sourceDirectory>jeaf-modeling-skill/scripts</sourceDirectory>
 
 		<pluginManagement>
 			<plugins>
@@ -156,7 +156,7 @@
 							<goal>single</goal>
 						</goals>
 						<configuration>
-							<!-- Contents of the ZIP: directory jeaf-modeling -->
+							<!-- Contents of the ZIP: directory jeaf-modeling-skill -->
 							<descriptors>
 								<descriptor>src/assembly/skill.xml</descriptor>
 							</descriptors>

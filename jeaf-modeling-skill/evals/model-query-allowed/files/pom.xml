@@ -1,0 +1,23 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.acme</groupId>
+  <artifactId>accounting-api</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>com.anaptecs.jeaf.generator</groupId>
+        <artifactId>jeaf-generator-maven-plugin</artifactId>
+        <version>2.0.0</version>
+        <executions><execution><goals><goal>Generator</goal></goals><phase>generate-sources</phase></execution></executions>
+        <configuration>
+          <xmiDirectory>${project.basedir}/model/xmi</xmiDirectory>
+          <umlModelFile>Sample.uml</umlModelFile>
+          <packages><package>acme</package></packages>
+          <generateServiceInterfaces>true</generateServiceInterfaces>
+          <generateRESTResources>true</generateRESTResources>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

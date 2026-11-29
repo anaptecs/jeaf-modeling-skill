@@ -8,16 +8,17 @@
 	<includeBaseDirectory>false</includeBaseDirectory>
 	<fileSets>
 		<fileSet>
-			<directory>jeaf-modeling</directory>
-			<outputDirectory>jeaf-modeling</outputDirectory>
+			<directory>jeaf-modeling-skill</directory>
+			<outputDirectory>jeaf-modeling-skill</outputDirectory>
 			<excludes>
 				<exclude>**/.DS_Store</exclude>
 				<exclude>**/.claude/**</exclude>
+				<exclude>evals/**</exclude>
 			</excludes>
 		</fileSet>
 		<fileSet>
 			<directory>${project.basedir}</directory>
-			<outputDirectory>jeaf-modeling</outputDirectory>
+			<outputDirectory>jeaf-modeling-skill</outputDirectory>
 			<includes>
 				<include>LICENSE</include>
 			</includes>

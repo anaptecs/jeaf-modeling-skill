@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: model-query-allowed
+expected_outcome: |
+  Reads the XMI export (allowed in CLAUDE.md) with ModelQuery: AccountService is «RESTResource» with path /accounts, produces APPLICATION_JSON; operation book is «RESTOperation» with httpMethods POST.
+context:
+  scaffold_script: place-files.sh

@@ -19,13 +19,13 @@ assistant doesn't need access to the internet.
 ## Installation
 
 Download `jeaf-modeling-skill-<version>.zip` from the [releases](../../releases) and unpack it, or copy the directory
-[`jeaf-modeling`](jeaf-modeling) of this repository. The directory must keep its name `jeaf-modeling`.
+[`jeaf-modeling-skill`](jeaf-modeling-skill) of this repository. The directory must keep its name `jeaf-modeling-skill`.
 
 | Assistant | For one project (in the Git repository of the project) | For all your projects |
 | --- | --- | --- |
-| GitHub Copilot (VS Code, Visual Studio, JetBrains, Copilot CLI, Copilot cloud agent) | `.github/skills/jeaf-modeling` | `~/.copilot/skills/jeaf-modeling` |
-| Claude Code | `.claude/skills/jeaf-modeling` | `~/.claude/skills/jeaf-modeling` |
-| Claude (claude.ai, Claude Desktop) | | Upload the ZIP as skill in the settings (Capabilities → Skills) |
+| GitHub Copilot (VS Code, Visual Studio, JetBrains, Copilot CLI, Copilot cloud agent) | `.github/skills/jeaf-modeling-skill` | `~/.copilot/skills/jeaf-modeling-skill` |
+| Claude Code | `.claude/skills/jeaf-modeling-skill` | `~/.claude/skills/jeaf-modeling-skill` |
+| Claude (claude.ai, Claude Desktop) | | Upload the ZIP under Customize → Skills (code execution has to be switched on under Settings → Capabilities) |
 
 Copilot also reads skills from `.claude/skills`, so one copy in a project serves both. The assistant uses the skill
 automatically when a question is about modeling with JEAF; in VS Code `/skills` shows the installed skills.
@@ -50,16 +50,16 @@ JEAF model access: denied
 ```
 
 Reading the model needs Java 11 or higher: the skill queries the XMI files with
-[`scripts/ModelQuery.java`](jeaf-modeling/scripts/ModelQuery.java), a single Java file without dependencies.
+[`scripts/ModelQuery.java`](jeaf-modeling-skill/scripts/ModelQuery.java), a single Java file without dependencies.
 
 ## Versions
 
 The documentation in the skill reflects the JMM, JEAF Generator and JMA versions listed in
-[`references/versions.md`](jeaf-modeling/references/versions.md). Update the skill when you update JEAF Generator.
+[`references/versions.md`](jeaf-modeling-skill/references/versions.md). Update the skill when you update JEAF Generator.
 
 ## Maintenance
 
-The files in `jeaf-modeling/references` are generated, except `uml-magicdraw.md`. Don't edit them; change the sources
+The files in `jeaf-modeling-skill/references` are generated, except `uml-magicdraw.md`. Don't edit them; change the sources
 and generate again:
 
 | Source | Repository |

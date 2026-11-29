@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: excluded-persistent-object
+expected_outcome: |
+  The skill doesn't cover «PersistentObject»: the answer says so and points to jeaf-generator.io instead of inventing tagged values.
