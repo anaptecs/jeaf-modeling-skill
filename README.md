@@ -36,7 +36,8 @@ use the same version.
 ## Reading the model
 
 The assistant reads the model only if you allow it. It reads the XMI files that MagicDraw exports for JEAF Generator
-(`File` → `Export To` → `Eclipse UML2 (v2.x) XMI File`, or `Run JEAF Generator` in JMA) and never changes them. The
+(`File` → `Export To` → `Eclipse UML2 (v2.x) XMI File` up to `(v5.x)`, or `Run JEAF Generator` in JMA) and never
+changes them. The
 content it reads becomes part of the conversation with the AI provider.
 
 By default, the assistant asks once per conversation. To decide this for a project, add one of these lines to the

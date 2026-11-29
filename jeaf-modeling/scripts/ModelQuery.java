@@ -24,15 +24,21 @@ import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
 /**
- * Read-only queries on a UML model that MagicDraw exported as "Eclipse UML2 (v2.x) XMI File".
+ * Read-only queries on a UML model that MagicDraw exported as "Eclipse UML2 XMI File" (v2.x to v5.x).
  *
  * Needs Java 11 or higher and nothing else: java ModelQuery.java <command> [arguments] [options]
  */
 public class ModelQuery {
-  static final String XMI = "http://schema.omg.org/spec/XMI/2.1";
+  // XMI namespaces of the Eclipse UML2 exports v2.x / v3.x (XMI 2.1), v4.x (XMI 2.4.1) and v5.x (XMI 2.5).
+  static final List<String> XMI_NAMESPACES = Arrays.asList("http://schema.omg.org/spec/XMI/2.1",
+      "http://www.omg.org/spec/XMI/20110701", "http://www.omg.org/spec/XMI/20131001", "http://www.omg.org/XMI");
 
-  static final Set<String> STRUCTURAL_NAMESPACES = new LinkedHashSet<>(Arrays.asList(XMI,
+  static final Set<String> STRUCTURAL_NAMESPACES = new LinkedHashSet<>(Arrays.asList(
       "http://www.w3.org/2001/XMLSchema-instance", "http://www.eclipse.org/emf/2002/Ecore"));
+
+  static {
+    STRUCTURAL_NAMESPACES.addAll(XMI_NAMESPACES);
+  }
 
   // Default UML types of XMI elements without xmi:type.
   static final Map<String, String> DEFAULT_TYPES = new HashMap<>();
@@ -167,7 +173,8 @@ public class ModelQuery {
     ModelQuery lQuery = new ModelQuery(lAll, lLimit, lOut);
     if (!lQuery.load(new File(lDir))) {
       System.err.println("No XMI files (*.uml, *.xmi) found in " + new File(lDir).getAbsolutePath()
-          + ". Export the model in MagicDraw with File > Export To > Eclipse UML2 (v2.x) XMI File, or pass --dir.");
+          + ". Export the model in MagicDraw with File > Export To > Eclipse UML2 (v2.x to v5.x) XMI File,"
+          + " or pass --dir.");
       System.exit(1);
     }
     switch (lCommand) {
@@ -215,7 +222,7 @@ public class ModelQuery {
       boolean lLibrary = isLibraryFile(lFile.getName());
       files.add(new String[] { lFile.getName(), String.valueOf(lFile.length()), lLibrary ? "library" : "model" });
       Element lRoot = lFactory.newDocumentBuilder().parse(lFile).getDocumentElement();
-      if (XMI.equals(lRoot.getNamespaceURI()) && "XMI".equals(lRoot.getLocalName())) {
+      if (XMI_NAMESPACES.contains(lRoot.getNamespaceURI()) && "XMI".equals(lRoot.getLocalName())) {
         for (Element lChild : children(lRoot)) {
           if (isUml(lChild)) {
             index(lChild, null, lFile.getName(), lLibrary);
@@ -244,7 +251,7 @@ public class ModelQuery {
 
   static boolean isUml( Element pElement ) {
     String lNamespace = pElement.getNamespaceURI();
-    return lNamespace != null && lNamespace.startsWith("http://www.eclipse.org/uml2/");
+    return lNamespace != null && lNamespace.startsWith("http://www.eclipse.org/uml2/") && lNamespace.endsWith("/UML");
   }
 
   static List<Element> children( Element pElement ) {
@@ -258,8 +265,13 @@ public class ModelQuery {
   }
 
   static String xmiAttr( Element pElement, String pName ) {
-    String lValue = pElement.getAttributeNS(XMI, pName);
-    return lValue.isEmpty() ? null : lValue;
+    for (String lNamespace : XMI_NAMESPACES) {
+      String lValue = pElement.getAttributeNS(lNamespace, pName);
+      if (!lValue.isEmpty()) {
+        return lValue;
+      }
+    }
+    return null;
   }
 
   void index( Element pNode, Elem pOwner, String pFile, boolean pLibrary ) {
@@ -301,7 +313,7 @@ public class ModelQuery {
     for (int i = 0; i < lAttributes.getLength(); i++) {
       Attr lAttribute = (Attr) lAttributes.item(i);
       String lName = lAttribute.getLocalName() != null ? lAttribute.getLocalName() : lAttribute.getName();
-      if (XMI.equals(lAttribute.getNamespaceURI()) || "xmlns".equals(lAttribute.getPrefix())) {
+      if (XMI_NAMESPACES.contains(lAttribute.getNamespaceURI()) || "xmlns".equals(lAttribute.getPrefix())) {
         continue;
       }
       if (lName.startsWith("base_")) {

@@ -85,7 +85,8 @@ file.
   plugin unpacks to `target/uml-model` during the build. `umlModelFile` names the main model file.
 - With JMA the user chooses the export directory in `JEAF` → `Settings`, page JEAF Generator.
 - The XMI files are `*.uml` files. A MagicDraw project (`*.mdzip`) can't be read; ask the user to export the model with
-  `File` → `Export To` → `Eclipse UML2 (v2.x) XMI File` or to run JEAF Generator with JMA, which exports it.
+  `File` → `Export To` → `Eclipse UML2 (v2.x) XMI File` up to `(v5.x)` (JEAF Generator 2.0.0 and higher reads all of
+  them, older versions only v2.x) or to run JEAF Generator with JMA, which exports it.
 - The export shows the state of the last export. If the user changed the model since then, say that your view may be
   outdated.
 

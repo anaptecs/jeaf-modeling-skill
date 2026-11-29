@@ -9,13 +9,19 @@ import java.util.function.Consumer;
 
 import org.junit.jupiter.api.Test;
 
-class ModelQueryTest {
-  static final File MODEL = new File("src/test/resources/model");
+/**
+ * Tests of the model queries, run with the same model as Eclipse UML2 v2.x and v5.x export (see subclasses).
+ */
+abstract class ModelQueryTest {
+  /**
+   * @return Directory with the XMI files of the test model.
+   */
+  abstract File model( );
 
-  static String run( boolean pAll, Consumer<ModelQuery> pCommand ) throws Exception {
+  String run( boolean pAll, Consumer<ModelQuery> pCommand ) throws Exception {
     ByteArrayOutputStream lBytes = new ByteArrayOutputStream();
     ModelQuery lQuery = new ModelQuery(pAll, 50, new PrintStream(lBytes, true, StandardCharsets.UTF_8));
-    assertTrue(lQuery.load(MODEL));
+    assertTrue(lQuery.load(model()));
     pCommand.accept(lQuery);
     return lBytes.toString(StandardCharsets.UTF_8);
   }

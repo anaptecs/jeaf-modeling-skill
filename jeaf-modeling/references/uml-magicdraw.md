@@ -156,11 +156,21 @@ subsidiaries. This skill is not affiliated with or endorsed by Dassault Système
 
 ## XMI export for JEAF Generator
 
-- JEAF Generator reads the model as **Eclipse UML2 (v2.x) XMI** export: `File` → `Export To` → `Eclipse UML2 (v2.x)
-  XMI File`. The export writes one `.uml` file per project and used project into the chosen directory. MagicDraw also
-  offers v3.x to v5.x; JEAF Generator expects v2.x.
-- With JMA, `Run JEAF Generator` exports the current state of the model (including uncommitted changes) and runs the
-  Maven builds in one step.
+- JEAF Generator reads the model as **Eclipse UML2 XMI** export: `File` → `Export To` → `Eclipse UML2 (v2.x) XMI
+  File` up to `Eclipse UML2 (v5.x) XMI File`. The export writes one `.uml` file per project and used project into the
+  chosen directory.
+- Which version of the export (according to the release notes of JEAF Generator 2.0.0):
+  - JEAF Generator 2.0.0 and higher reads v2.x to v5.x. For new projects v5.x is recommended, v2.x stays supported.
+    Switching an existing project doesn't change the generated code or the performance.
+  - The v5.x export keeps sub-packages of UML profiles, the v2.x export flattens them. Stereotypes in sub-packages of
+    own profiles then get other qualified names (e.g. `MyProfile::validation::MyStereotype` instead of
+    `MyProfile::MyStereotype`), which affects custom templates that refer to them. JMM has no sub-packages and isn't
+    affected.
+  - JEAF Generator before 2.0.0 needs the v2.x export.
+  - Older pages of the documentation (e.g. [guidelines/magic-draw-xmi-export.md](guidelines/magic-draw-xmi-export.md))
+    still mention only v2.x.
+- With JMA, `Run JEAF Generator` exports the current state of the model (including uncommitted changes) as v2.x and runs
+  the Maven builds in one step.
 - Details: [guidelines/magic-draw-xmi-export.md](guidelines/magic-draw-xmi-export.md),
   [generator/maven-plugin-configuration.md](generator/maven-plugin-configuration.md),
   [Exporting UML models](https://docs.nomagic.com/spaces/MD2024x/pages/136709489/Exporting+UML+models).
