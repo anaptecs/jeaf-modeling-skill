@@ -9,7 +9,7 @@ basic introduction.
 
 ## The Idea of Model Driven Software Development
 
-*(Image: [](https://www.jeaf-generator.io/uml-modeling-guide/images/uml_to_code.png))*
+*(Image: [](https://www.jeaf-generator.io/images/uml_to_code.png))*
 
 Basis for all model driven software development process is the idea, that before actually implementing a system it should be described before on a higher level of abstraction using a formal approach like UML. This covers the static structure of a system like components, services and domain objects as well as the dynamic aspects like use cases and activities.
 
@@ -42,8 +42,8 @@ At least since version 2.0 UML offers a wide variety of possibilities to describ
 
 The UML standard offers an outstanding support for these requirements by so called stereotypes. Stereotypes are extensions to the UML model and can be used for a wide variety of purposes. Besides already predefined stereotypes it’s also possible to define your own. Using stereotypes it’s possible to add additional information to every element of an UML model. Stereotypes also allow to add additional attributes to your model elements no matter if it is a class, an attribute, an association etc. These additional attributes are called “tagged values”. Of course tagged values also have a type like any other attribute.
 
-The picture below provides a first impression how powerful the concept of stereotypes and tagged values is. Stereotypes are surrounded by `«` and `»` like `«PersistentObject»`. Tagged values of a stereotype are shown close to the element they were applied on using `{` and `}` like `{classID= 1111, table=”ACCOUNT”}`.
+The picture below provides a first impression how powerful the concept of stereotypes and tagged values is. Stereotypes are surrounded by `«` and `»` like `«POJO»`. Tagged values of a stereotype are shown close to the element they were applied on using `{` and `}` like `{classID= 1111, table=”ACCOUNT”}`.
 
-*(Image: [](https://www.jeaf-generator.io/uml-modeling-guide/images/stereotype_sample.png))*
+*(Image: [](https://www.jeaf-generator.io/images/stereotype_sample.png))*
 
-The meaning of each of the stereotypes and its tagged values are be described on page [JEAF Meta Model](https://anaptecs.atlassian.net/wiki/spaces/JEAF/pages/514982339 "https://anaptecs.atlassian.net/wiki/spaces/JEAF/pages/514982339").
+The meaning of each of the stereotypes and its tagged values are described on page [JEAF Meta Model](https://anaptecs.atlassian.net/wiki/spaces/JEAF/pages/514982339 "https://anaptecs.atlassian.net/wiki/spaces/JEAF/pages/514982339").

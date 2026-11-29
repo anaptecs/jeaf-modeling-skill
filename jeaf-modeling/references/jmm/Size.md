@@ -20,7 +20,3 @@ Type `int`, multiplicity `1`, default `-1`
 ### `max`
 
 Type `int`, multiplicity `1`, default `-1`
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`

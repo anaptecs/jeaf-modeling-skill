@@ -7,7 +7,3 @@
 - Specializes: [«Validation»](Validation.md)
 
 Stereotype `«NotBlank»` defines that a string must not be `null` and must contain at least one non-whitespace character (`@NotBlank` of Jakarta Bean Validation).
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`

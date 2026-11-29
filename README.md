@@ -6,8 +6,8 @@ in MagicDraw for [JEAF Generator](https://www.jeaf-generator.io) and with the Ma
 
 With the skill, the assistant can:
 
-- explain how to model services, REST APIs, OpenAPI specifications, POJOs, domain objects, Bean Validation,
-  persistence and Maven projects, step by step in MagicDraw,
+- explain how to model services, REST APIs, OpenAPI specifications, POJOs, Bean Validation and Maven projects,
+  step by step in MagicDraw,
 - tell which stereotypes and tagged values of the JEAF Generator Meta Model (JMM) to use and what they mean,
 - explain check results and error codes of JEAF Generator (e.g. `[9219]`) and how to fix them in the model,
 - answer questions about JMA and about UML and MagicDraw in general,
@@ -75,6 +75,10 @@ java tools/GenerateReferences.java
 ```
 
 Other locations can be passed with `--website <dir>`, `--jmm <file>` and `--messages <file>`.
+
+Content the skill deliberately doesn't cover (stereotypes, tagged values, pages, sections and checks) is
+configured at the top of `tools/GenerateReferences.java`. `SkillStructureTest` checks that none of it ends up in the
+skill.
 
 `mvn clean install` compiles `ModelQuery.java` for Java 11, runs the tests (model queries against a small XMI model
 in `src/test/resources/model`, link conversion of the generator, structure and links of the skill directory) and

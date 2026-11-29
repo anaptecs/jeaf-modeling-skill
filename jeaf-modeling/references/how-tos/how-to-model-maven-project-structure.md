@@ -11,14 +11,12 @@ However, if you model dependencies in a UML model and do nothing further with th
 
 In addition, generating POMs helps keep them clean and enables updates to be rolled out across multiple projects with minimal effort.
 
-### Maven Projects
-
-Maven projects are represented as so-called `«Artifact»` in the UML model. As in other cases, the UML standard metamodel does not support adding all the required information. Therefore, an additional stereotype, `«MavenProject»`, is introduced.
+## Maven Projects
+Maven projects are represented as UML elements of type `Artifact` in the UML model. As in other cases, the UML standard metamodel does not support adding all the required information. Therefore, an additional stereotype, `«MavenProject»`, is introduced.
 
 This stereotype can be used to define Maven-specific information for an artifact. Based on the provided information, JEAF Generator is then able to generate Maven project structures from the UML model.
 
-### Dependencies
-
+## Dependencies
 There is hardly ever a project that is completely isolated and does not rely on other libraries, frameworks, or similar components. Therefore, defining and managing dependencies is one of the most important aspects of a Maven project.
 
 Within the context of Maven projects, the following types of dependencies exist:
@@ -26,16 +24,15 @@ Within the context of Maven projects, the following types of dependencies exist:
 - **Artifact Dependencies (stereotype `«MavenDependency»`)**
   This is the “classic” dependency most people think of when talking about dependencies. This type is used to express that your project depends on another artifact.
   It is intended to be used for dependencies from a Maven project to a specific Maven artifact.
-- **Project Dependencies (stereotype `«ProjectDependency»`)**
+- **Project Dependencies (stereotype `«MavenProjectDependency»`)**
   This type can be used to easily express dependencies within multi-module projects. In such cases, it is necessary to define between which modules the dependencies actually exist.
 - **Parent POM Dependency (stereotype `«MavenParentPOM»`)**
   As the name implies, this type can be used to define a parent POM dependency for a Maven project.
 
 All of the types listed above can be defined in the UML model.
 
-### Example
-
-*(Image: [image-20260226162038082](https://www.jeaf-generator.io/uml-modeling-guide/images/maven-project.png))*
+## Example
+*(Image: [image-20260226162038082](https://www.jeaf-generator.io/images/maven-project.png))*
 
 ## Advanced Mechanisms
 ### Naming Pattern Mechanism
@@ -50,6 +47,7 @@ Currently, naming patterns can be defined for the following elements:
 - Artifact ID
 - SCM path
 - Version property name
+- Project name, description and URL
 
 The pattern mechanism itself is simple but sufficient for almost all use cases. A naming pattern consists of static text elements and variables that are dynamically replaced during code generation.
 
@@ -72,3 +70,8 @@ The table below defines the variables that can be used in pattern definitions.
 | `$[PROJECT_ARCHETYPE_MAVEN_SUFFIX]` | Maven suffix of the project’s archetype, e.g., `servicemodel`. |
 | `$[PROJECT_ARTIFACT_ID]`            | The project’s artifact ID.                                   |
 | `$[PROJECT_GROUP_ID]`               | The project’s group ID.                                      |
+| `$[DOMAIN_NAME]`                    | Name of the domain the project belongs to: tagged value `domainName` of the package with stereotype `«Domain»` that contains the project, otherwise the name of that package. Empty if the project doesn't belong to a domain. |
+| `$[DOMAIN_NAME_JAVA]`               | Java name of the domain: tagged value `domainNameJava`, otherwise the domain name without spaces and with every word starting in upper case. |
+| `$[DOMAIN_GROUP_ID]`                | Group ID of the domain: tagged value `groupId` of `«Domain»`, otherwise the qualified name of the domain package. |
+| `$[DOMAIN_PACKAGE_NAME]`            | Name of the package with stereotype `«Domain»` (only the package name itself). |
+| `$[DOMAIN_PACKAGE_NAME_FQN]`        | Fully qualified name of the package with stereotype `«Domain»`. |

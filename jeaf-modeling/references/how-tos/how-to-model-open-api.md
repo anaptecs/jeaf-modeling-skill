@@ -21,13 +21,13 @@ Therefore the following steps need to be done:
 
 The example model above shows what needs to be done the publish your REST services as OpenAPI Specification.
 
-As you can see you need to create a component that is tagged with stereotype `«OpenAPI3Specification»`. This component represents the YAML file that will be generated as OpenAPI Specification. To generate a valid OpenAPI Specification it is required that you provide some additional information. They can be defined using the tagged values of stereotype (for details please see page [«OpenAPI 3 Specification»](../jmm/OpenAPI3Specification.md)).
+As you can see you need to create a component that is tagged with stereotype `«OpenAPI3Specification»`. This component represents the YAML file that will be generated as OpenAPI Specification. To generate a valid OpenAPI Specification it is required that you provide some additional information. They can be defined using the tagged values of stereotype (for details please see page [«OpenAPI3Specification»](../jmm/OpenAPI3Specification.md)).
 
 If you like you can also define the servers on which your REST services are available. To do so you again need to create a new component in your UML model. This time it has to be tagged with stereotype `«OpenAPIServer»`. In addition also a dependency between your specification component and your server has to be defined.
 
 In most cases your REST service will not only work with simple types but will also make use of complex types which are already defined as classed in your model. In this case you need to mark your classes with stereotype `«OpenAPIType»` and that’s it. Most likely you will also have some enumerations. Here it’s the same. Mark them with stereotype `«OpenAPIEnumeration»` and they will also be part of your OpenAPI specification.
 
-When generating code for OpenAPI types JEAF Generator will also respect information about access type of properties (read-only, read-write and write-only). They can either be defined for OpenAPI only using stereotype [«OpenAPIProperty»](../jmm/OpenAPIProperty.md) or through UML standard fields (`readOnly` in UML) or through Java Validation annotations ([Java Bean Validation Stereotypes](../jmm/stereotypes-for-java-bean-validation.md)).
+When generating code for OpenAPI types JEAF Generator will also respect information about access type of properties (read-only, read-write and write-only). They are defined using tagged value `accessType` of stereotype [«OpenAPIProperty»](../jmm/OpenAPIProperty.md). Whether a property is required or nullable in the OpenAPI specification follows from its multiplicity and [Java Bean Validation Stereotypes](../jmm/stereotypes-for-java-bean-validation.md) such as `«NotNull»`.
 
 As you can see in the diagram above also so called bean parameters are supported. [Bean parameters](../jmm/BeanParam.md) can be used for REST services to group a set of parameters together e.g. you always have the same context parameters that are supported on requests.
 
@@ -51,4 +51,4 @@ When you define dependencies between OpenAPI Specifications please ensure that a
 
 Please also refer to:
 
-- [How to model REST Services](https://www.jeaf-generator.io/uml-modeling-guide/how-to-model-rest-service-apis)
+- [How to model REST Services](how-to-model-rest-service-apis.md)

@@ -15,7 +15,3 @@ Stereotype `«Max»` defines the maximum value of a number (`@Max` of Jakarta Be
 ### `maxValue`
 
 Type `int`, multiplicity `1`
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`

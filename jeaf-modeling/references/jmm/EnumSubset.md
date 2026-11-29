@@ -23,7 +23,3 @@ Names of the literals that are allowed.
 Type `String`, multiplicity `0..*`
 
 Names of the literals that are not allowed.
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`

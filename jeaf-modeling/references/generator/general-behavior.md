@@ -7,13 +7,13 @@
 
 In order to ensure a strict separation between generated and hand-written code and resources JEAF Generator is working with the following directories / output slots:
 
-- `src-gen`This slot contains all generated Java classes. Every time JEAF Generator is executed all files in this directory will be at first deleted and then written again. Files in this directory must not be edited manually.  
+- `src-gen`This slot contains all generated Java classes. Every time JEAF Generator is executed the files in this directory are written again. If configuration parameter `cleanSourceGen` is enabled (default `false`), all files in this directory are deleted before. Files in this directory must not be edited manually.  
 
 - `src`  This slot contains all the classes that are intended to be edited manually. In case that a class does not exist in this directory then it will be written also into this directory. But JEAF Generator will never overwrite or edit any existing classes here.
 
   This is the slot where classes that contain any kind of business logic will be located. Usually this slot will point to your standard source code location.  
 
-- `res-gen`  This slot contains all the generated resource files. All file in the directory and all of its sub directories will be overwritten every time when JEAF Generator will be executed. Files in this directory must not be edited manually.  
+- `res-gen`  This slot contains all the generated resource files. All files in the directory and all of its sub directories will be overwritten every time when JEAF Generator will be executed. If configuration parameter `cleanResourceGen` is enabled (default `false`), all files in this directory are deleted before. Files in this directory must not be edited manually.  
 
 - `res`  This slot contains all the resources that are intended to be edited manually. In case that a resource does not exist in this directory then it will be written also into this directory. But JEAF Generator will never overwrite or edit any existing files here.  
 
@@ -33,7 +33,7 @@ Of course it’s possible to configure a concrete directory for each of these ou
 
 JEAF Generator is supposed to work as fault tolerant as possible. When ever possible we try to avoid that the whole code generation process is aborted. In general JEAF Generator distinguishes between errors and warnings.
 
-Both of them will be listed at the end of the generator output as a summary. So to get an overview it’s not required to check the complete log. When JEAF Generator detects a warning for a specific model element it tries to point out the exact element that caused the problem as well as an description of the identified issue. The same is done for errors. However in case of a warning code generation for the model element is still possible whereas this is not the case when an error is found. In this case the model element will be ignored and JEAF Generator will try to process the next element of the UML model.
+Both of them will be listed at the end of the generator output as a summary. So to get an overview it’s not required to check the complete log. When JEAF Generator detects a warning for a specific model element it tries to point out the exact element that caused the problem as well as an description of the identified issue. The same is done for errors. In case of warnings code is generated as usual. If the checks of the UML model find at least one error, no code is generated and the Maven build fails (unless configuration parameter `breakBuildOnGeneratorError` is set to `false`). Fix the errors in the UML model and run JEAF Generator again.
 
 You can find the complete list of all error messages / warnings on site [JEAF Generator Error Codes](../checks.md).
 
@@ -89,7 +89,7 @@ The screenshot below shows an example of an `0..*` association where attributes 
 
 ## Access Methods for Attributes and Associations
 
-For classes with stereotypes `«POJO»`, `«ServiceObject»`, `«DomainObject»`, `«PersistentObject»` and `«QueryObject»` it is not required to define access methods for attributes or associations explicitly in the UML model. JEAF Generator will generate them by default. For attributes there will be set and get methods. 
+For classes with stereotypes `«POJO»` it is not required to define access methods for attributes or associations explicitly in the UML model. JEAF Generator will generate them by default. For attributes there will be set and get methods. 
 
 In case of associations depending on the multiplicity of the association ends there either will be get and set methods (`0..1` or `1`) or add, set, get and remove methods (`1..*` or `0..*`):
 
@@ -111,7 +111,7 @@ In case of associations depending on the multiplicity of the association ends th
 
   - `Set<Booking> getBookings()`
 
-  - `void setBookings(Set<Booking> pBookings)`
+  - `void setBookings(Set<Booking> pBookings)` (only if configuration parameter `generatePublicSettersForAssociations` is enabled)
 
   - `void addToBookings(Booking pBooking)`
 
@@ -138,7 +138,7 @@ However, it is important to understand that there is a big difference between di
 
 ## Java Bean Validation (JSR-380)
 
-JEAF Generator also support Java Bean Validation. To make use of it operations, properties and parameters can be tagged using the matching stereotypes as described in [Java Bean Validation](https://www.jeaf-generator.io/developer-guide/uml-modeling-guide/java-bean-validation). JEAF Generator will use this information and will generated the appropriate annotation.
+JEAF Generator also support Java Bean Validation. To make use of it operations, properties and parameters can be tagged using the matching stereotypes as described in [Java Bean Validation](../jmm/stereotypes-for-java-bean-validation.md). JEAF Generator will use this information and will generated the appropriate annotation.
 
 In addition it is possible to add automated validation to the following artifacts:
 
@@ -169,16 +169,15 @@ In addition it is possible to add automated validation to the following artifact
 | `@Negative`        | The annotated element must be a strictly negative number (e.g. 0 is considered as an invalid value).                                                                                                                                                                   | `BigDecimal`, `BigInteger`, `byte`, `short`, `int`, `long` , `float`, `double` |
 | `@NegativeOrZero`  | The annotated element must be a negative number or 0.                                                                                                                                                                                                                  | `BigDecimal`, `BigInteger`, `byte`, `short`, `int`, `long` , `float`, `double` |
 | `@NotBlank`        | The annotated element must not be `null` and must contain at least one non-whitespace character.                                                                                                                                                                       | `String`                                                                       |
-| `@NotEmpty`        | The annotated element must not be `null` nor empty.                                                                                                                                                                                                                    | `String`                                                                       |
+| `@NotEmpty`        | The annotated element must not be `null` nor empty.                                                                                                                                                                                                                    | `String`, `Collection`, `Map`, `Array` |
 | `@NotNull`         | The annotated element must not be `null`.                                                                                                                                                                                                                              | any type                                                                       |
-| `@Null`            | The annotated element must be `null`.                                                                                                                                                                                                                                  | any type                                                                       |
 | `@Past`            | The annotated element must be an instant, date or time in the past.                                                                                                                                                                                                    | Java date types                                                                |
 | `@PastOrPresent`   | The annotated element must be an instant, date or time in the past or in the present.                                                                                                                                                                                  | Java date types                                                                |
 | `@Pattern`         | The annotated `String` must match the specified regular expression. The regular expression follows the Java regular expression conventions see `java.util.regex.Pattern`.                                                                                              | `String`                                                                       |
 | `@Positive`        | The annotated element must be a strictly positive number (e.g. 0 is considered an invalid value).                                                                                                                                                                      | `BigDecimal`, `BigInteger`, `byte`, `short`, `int`, `long` , `float`, `double` |
 | `@PositiveOrZero`  | The annotated element must be a positive number or 0.                                                                                                                                                                                                                  | `BigDecimal`, `BigInteger`, `byte`, `short`, `int`, `long` , `float`, `double` |
 | `@Size`            | The annotated element size must be between the specified boundaries (included).                                                                                                                                                                                        | `String`, `Collection`, `Map`, `Array`                                         |
-| `@Valid`           | Marks a property, method parameter or method return type for validation cascading. Constraints defined on the object and its properties are be validated when the property, method parameter or method return type is validated. This behavior is applied recursively. | Property, parameter or return type                                             |
+| `@Valid`           | Marks a property, method parameter or method return type for validation cascading. Constraints defined on the object and its properties are validated when the property, method parameter or method return type is validated. This behavior is applied recursively. | Property, parameter or return type                                             |
 
 1) *Description is taken from [OpenJDK](https://openjdk.org/)*
 2) *In case of primitives also their respective wrapper types*

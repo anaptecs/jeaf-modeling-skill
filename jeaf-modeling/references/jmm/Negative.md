@@ -7,7 +7,3 @@
 - Specializes: [«Validation»](Validation.md)
 
 Stereotype `«Negative»` defines that a number must be less than `0` (`@Negative` of Jakarta Bean Validation). `null` values are considered valid.
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`

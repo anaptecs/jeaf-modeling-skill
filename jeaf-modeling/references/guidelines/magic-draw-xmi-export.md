@@ -7,9 +7,13 @@ Currently [MagicDraw UML](https://www.3ds.com/products-services/catia/products/n
 
 As JEAF Generator requires an XMI Export of your UML model as input we now shortly want to describe how to do that.
 
-## Export UML model as `Eclipse UML2 (v2.x) XMI File` to a directory
+## Export UML model as `Eclipse UML2 XMI File` to a directory
 
-MagicDraw UML will write several files for your model to the directory that you have chosen.
+Export the model with `File` → `Export To` → `Eclipse UML2 (v5.x) XMI File`. MagicDraw UML will write several files for your model to the directory that you have chosen.
+
+Since version 2.0.0 JEAF Generator supports the exports `Eclipse UML2 (v2.x) XMI File` up to `Eclipse UML2 (v5.x) XMI File`. For new projects we recommend v5.x, v2.x is still supported. Switching an existing project brings no change of the generated code. Older versions of JEAF Generator require v2.x.
+
+Please be aware that the v5.x export keeps sub-packages of UML profiles, while the v2.x export flattens them. Stereotypes in sub-packages of your own profiles then get other qualified names (e.g. `MyProfile::validation::MyStereotype` instead of `MyProfile::MyStereotype`), which affects custom templates that refer to them. JMM itself has no sub-packages and is not affected.
 
 *(Image: [MagicDraw UML XMI Export](https://www.jeaf-generator.io/images/xmi_export.png))*
 

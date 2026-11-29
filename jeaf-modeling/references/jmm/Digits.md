@@ -20,7 +20,3 @@ Type `int`, multiplicity `1`
 ### `fraction`
 
 Type `int`, multiplicity `1`
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`

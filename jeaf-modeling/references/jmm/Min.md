@@ -15,7 +15,3 @@ Stereotype `«Min»` defines the minimum value of a number (`@Min` of Jakarta Be
 ### `minValue`
 
 Type `int`, multiplicity `1`
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`

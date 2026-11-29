@@ -7,7 +7,3 @@
 - Specializes: [«Validation»](Validation.md)
 
 Stereotype `«NotNull»` defines that the value of a property or parameter must not be `null` (`@NotNull` of Jakarta Bean Validation). Together with a dependency to a compatibility group it only applies to the validation groups of that group.
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`

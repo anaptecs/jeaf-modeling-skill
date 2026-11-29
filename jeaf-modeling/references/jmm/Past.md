@@ -7,7 +7,3 @@
 - Specializes: [«Validation»](Validation.md)
 
 Stereotype `«Past»` defines that a date or time must be in the past (`@Past` of Jakarta Bean Validation). `null` values are considered valid.
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`

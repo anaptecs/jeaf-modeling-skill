@@ -20,7 +20,3 @@ Type `String`, multiplicity `1`
 ### `inclusive`
 
 Type `Boolean`, multiplicity `1`, default `true`
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`

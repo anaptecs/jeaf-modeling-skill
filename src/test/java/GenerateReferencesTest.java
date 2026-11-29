@@ -65,4 +65,27 @@ class GenerateReferencesTest {
     String lWithHeading = generator.convertPage("---\ntitle: \"Guide\"\n---\n# How to model POJOs\nText", PAGE_URL, PAGE);
     assertTrue(lWithHeading.contains("# How to model POJOs\n\n> Source: "));
   }
+
+  @Test
+  void excludedSectionsLinesAndReplacementsAreRemoved( ) {
+    String lFiltered = GenerateReferences.filterPage("uml-modeling-guide/how-tos/how-to-model-rest-service-apis.md",
+        String.join("\r\n", "# REST", "## How to model Service Interfaces", "Interfaces", "## How to model Service Objects",
+            "Service objects", "### Details", "More", "## How to model Enumerations", "Enumerations"));
+    assertEquals("# REST\n## How to model Service Interfaces\nInterfaces\n## How to model Enumerations\nEnumerations\n",
+        lFiltered);
+    String lValidation = GenerateReferences.filterPage("uml-modeling-guide/jmm/stereotypes-for-java-bean-validation.md",
+        String.join("\n", "| `«Size»`, `«Null»`, `«NotNull»` |", "| `severity` | `Severity` |", "| `errorCode` | `int` |",
+            "| `min` | `int` |"));
+    assertEquals("| `«Size»`, `«NotNull»` |\n| `min` | `int` |\n", lValidation);
+    assertEquals("for stereotype `«POJO»`.",
+        GenerateReferences.applyGlobalReplacements("for stereotypes `«POJO»` and `«ServiceObject»`."));
+  }
+
+  @Test
+  void linksToExcludedContentBecomeText( ) {
+    String lConverted = generator.convertMarkdown(String.join("\n", "See [«ServiceObject»](/uml-modeling-guide/jmm/ServiceObject).",
+        "- [How to model Domain Objects](/uml-modeling-guide/how-tos/how-to-model-domain-objects)", "- [«POJO»](/uml-modeling-guide/jmm/POJO/)"),
+        PAGE_URL, PAGE);
+    assertEquals("See «ServiceObject».\n- [«POJO»](../jmm/POJO.md)\n", lConverted);
+  }
 }

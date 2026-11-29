@@ -7,7 +7,3 @@
 - Specializes: [«Validation»](Validation.md)
 
 Stereotype `«Positive»` defines that a number must be greater than `0` (`@Positive` of Jakarta Bean Validation). `null` values are considered valid.
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`

@@ -7,7 +7,3 @@
 - Specializes: [«Validation»](Validation.md)
 
 Stereotype `«AssertTrue»` defines that a boolean value must be `true` (`@AssertTrue` of Jakarta Bean Validation). `null` values are considered valid.
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`

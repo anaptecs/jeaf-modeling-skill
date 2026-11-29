@@ -9,7 +9,7 @@ JEAF Generator also supports usage of [Java Bean Validation (JSR-380)](https://b
 
 Depending on the concrete constraint it may be required to define additional information as tagged values.
 
-As we do not want to repeat documentation of JSR-380 please have a look on the constraints defined there. The stereotypes of JEAF Meta Model contain an tagged value for every property of the JSR-380 annotations: [Bean Validation API 2.0.1.Final](https://javadoc.io/static/javax.validation/validation-api/2.0.1.Final/index.html?javax/validation/constraints/package-summary.html "https://javadoc.io/static/javax.validation/validation-api/2.0.1.Final/index.html?javax/validation/constraints/package-summary.html")
+As we do not want to repeat documentation of JSR-380 please have a look on the constraints defined there. The stereotypes of JEAF Meta Model contain tagged values for the constraint specific properties of the JSR-380 annotations (see [Java Bean Validation Stereotypes](../jmm/stereotypes-for-java-bean-validation.md)): [Bean Validation API 2.0.1.Final](https://javadoc.io/static/javax.validation/validation-api/2.0.1.Final/index.html?javax/validation/constraints/package-summary.html "https://javadoc.io/static/javax.validation/validation-api/2.0.1.Final/index.html?javax/validation/constraints/package-summary.html")
 
 In addition to the standard features it is also possible to define a [JEAF X-Fun error code](https://anaptecs.atlassian.net/wiki/spaces/JEAF/pages/1542415 "/wiki/spaces/JEAF/pages/1542415") instead of a plain message. JEAF Framework will convert this error code into a matching error message if the validation fails.
 
@@ -25,4 +25,4 @@ For further information please also refer to:
 
 ## How to model and use custom validations
 
-TBD: Define how to use and model custom constraints
+Custom constraints are modeled as stereotypes of your own UML profile that are marked with `«CustomConstraint»`. For details please refer to [Custom Bean Validation Constraints](../jmm/stereotypes-for-java-bean-validation.md#custom-bean-validation-constraints).

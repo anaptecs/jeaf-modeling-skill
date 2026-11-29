@@ -51,6 +51,73 @@ public class GenerateReferences {
       { "uml-modeling-guide/jmm/stereotypes-for-java-bean-validation.md",
           "jmm/stereotypes-for-java-bean-validation.md" } };
 
+  // ---------------------------------------------------------------------------------------------------------------
+  // Content the skill deliberately doesn't cover. Paths are relative to the website.
+  // ---------------------------------------------------------------------------------------------------------------
+
+  // Stereotypes without own page and without row in the index.
+  static final Set<String> EXCLUDED_STEREOTYPES = Set.of("ServiceObject", "DomainObject", "ObjectMapping",
+      "QueryObject", "LoadStrategy", "JEAFActivity", "Interceptor", "JEAFComponent", "JEAFServiceProvider",
+      "JEAFServiceProviderImpl", "PersistentObject", "PersistenceUnit", "Field", "Role", "UserType", "Null");
+
+  // Tagged values that are left out, also in the inherited tagged values of specializations.
+  static final Map<String, Set<String>> EXCLUDED_TAGS = Map.of("Validation", Set.of("severity", "errorCode"));
+
+  // Website pages that are not taken over.
+  static final Set<String> EXCLUDED_PAGES = Set.of("uml-modeling-guide/how-tos/how-to-model-domain-objects.md",
+      "uml-modeling-guide/how-tos/how-to-model-object-mappings.md",
+      "uml-modeling-guide/how-tos/how-to-model-activities.md",
+      "uml-modeling-guide/how-tos/how-to-model-jeaf-components.md",
+      "uml-modeling-guide/how-tos/how-to-model-jeaf-persistence.md",
+      "uml-modeling-guide/how-tos/how-to-model-persistence-units.md",
+      "uml-modeling-guide/how-tos/how-to-model-user-types.md",
+      "uml-modeling-guide/how-tos/how-to-model-service-objects.md",
+      "uml-modeling-guide/how-tos/how-to-model-service-providers.md");
+
+  // Sections (heading text) that are removed from a page, including their sub sections.
+  static final Map<String, List<String>> EXCLUDED_SECTIONS = Map.of(
+      "uml-modeling-guide/how-tos/how-to-model-rest-service-apis.md",
+      List.of("How to model Service Objects", "How to model Query Objects", "How to model Load Strategy Objects"),
+      "developer-guide/maven-plugin-configuration.md",
+      List.of("Configuration Parameters for JEAF Components and their Implementations"));
+
+  // Lines (regular expressions) that are removed from a page, e.g. rows of a table.
+  static final Map<String, List<String>> EXCLUDED_LINES = Map.of(
+      "developer-guide/maven-plugin-configuration.md", List.of("^\\| `generateServiceObjects`.*"),
+      "uml-modeling-guide/how-tos/how-to-model-pojos.md", List.of("^- \\[Domain Objects vs\\. POJOs\\].*"),
+      "developer-guide/general-behavior.md", List.of("^\\| `@Null`.*"),
+      "uml-modeling-guide/common-modeling-guidelines.md", List.of("^\\| 3\\.[234] .*"),
+      "uml-modeling-guide/jmm/stereotypes-for-java-bean-validation.md",
+      List.of("^\\| `(severity|errorCode)`.*", "^An `errorCode` greater than.*"));
+
+  // Text replacements on a page: pairs of regular expression and replacement.
+  static final Map<String, List<String[]>> REPLACEMENTS = Map.of(
+      "uml-modeling-guide/jmm/stereotypes-for-java-bean-validation.md",
+      List.<String[]> of(new String[] { "`«Null»`, ", "" }),
+      "developer-guide/maven-plugin-configuration.md",
+      List.<String[]> of(new String[] {
+          "attribute names of POJOs, Service Objects, Query Objects, Domain Objects and Persistent Objects",
+          "attribute names of POJOs" }),
+      "uml-modeling-guide/model-driven-software-development.md",
+      List.<String[]> of(new String[] { "like `«PersistentObject»`", "like `«POJO»`" }),
+      "developer-guide/general-behavior.md",
+      List.<String[]> of(new String[] {
+          "`«POJO»`, `«ServiceObject»`, `«DomainObject»`, `«PersistentObject»` and `«QueryObject»`", "`«POJO»`" }));
+
+  // Replacements on all pages and check messages: lists of stereotypes are shortened to the ones the skill covers.
+  static final List<String[]> GLOBAL_REPLACEMENTS = List.of(
+      new String[] { "stereotypes (`?)«DomainObject»\\1, \\1«POJO»\\1 and \\1«ServiceObject»\\1", "stereotype $1«POJO»$1" },
+      new String[] { "stereotypes (`?)«POJO»\\1, \\1«ServiceObject»\\1, \\1«DomainObject»\\1 or \\1«PersistentObject»\\1",
+          "stereotype $1«POJO»$1" },
+      new String[] { "stereotypes (`?)«POJO»\\1 (?:and|or) \\1«ServiceObject»\\1", "stereotype $1«POJO»$1" },
+      new String[] { "(`?)«POJO»\\1 (?:and / or|and|or|/) \\1«ServiceObject»\\1", "$1«POJO»$1" });
+
+  // Check messages that only concern excluded stereotypes.
+  static final Set<String> EXCLUDED_CHECKS = Set.of("9131", "9132", "9133", "9134", "9136", "9160");
+
+  // Marker for links to excluded content: the link is replaced by its text.
+  static final String EXCLUDED_LINK = "#excluded#";
+
   final Path website;
 
   final Path jmmProfile;
@@ -91,7 +158,7 @@ public class GenerateReferences {
       lHowTos.filter(p -> p.toString().endsWith(".md")).sorted().forEach(p -> lPages
           .add(new String[] { "uml-modeling-guide/how-tos/" + p.getFileName(), "how-tos/" + p.getFileName() }));
     }
-    lPages.removeIf(p -> !hasContent(website.resolve(p[0])));
+    lPages.removeIf(p -> !hasContent(website.resolve(p[0])) || EXCLUDED_PAGES.contains(p[0]));
     Jmm lJmm = readJmm();
     for (String[] lPage : lPages) {
       linkMap.put(siteUrl(lPage[0]), lPage[1]);
@@ -105,14 +172,15 @@ public class GenerateReferences {
     int lPageCount = 0;
     for (String[] lPage : lPages) {
       Path lSource = website.resolve(lPage[0]);
-      String lContent = Files.readString(lSource, StandardCharsets.UTF_8);
+      String lContent = filterPage(lPage[0], Files.readString(lSource, StandardCharsets.UTF_8));
       write(lPage[1], convertPage(lContent, siteUrl(lPage[0]), lPage[1]));
       lPageCount++;
     }
     writeJmm(lJmm);
     int lMessageCount = writeChecks();
     writeVersions(lJmm);
-    System.out.println("Pages: " + lPageCount + ", stereotypes: " + lJmm.stereotypes.size() + ", messages: "
+    System.out.println("Pages: " + lPageCount + ", stereotypes: "
+        + lJmm.stereotypes.keySet().stream().filter(n -> !EXCLUDED_STEREOTYPES.contains(n)).count() + ", messages: "
         + lMessageCount + " -> " + refs.toAbsolutePath().normalize());
   }
 
@@ -127,6 +195,43 @@ public class GenerateReferences {
     catch (IOException e) {
       throw new IllegalStateException(e);
     }
+  }
+
+  // Removes excluded sections and lines from a page and applies the text replacements.
+  static String filterPage( String pSourcePath, String pContent ) {
+    String lContent = applyGlobalReplacements(pContent.replace("\r\n", "\n"));
+    for (String[] lReplacement : REPLACEMENTS.getOrDefault(pSourcePath, List.of())) {
+      lContent = lContent.replaceAll(lReplacement[0], Matcher.quoteReplacement(lReplacement[1]));
+    }
+    List<String> lSections = EXCLUDED_SECTIONS.getOrDefault(pSourcePath, List.of());
+    List<Pattern> lLines = EXCLUDED_LINES.getOrDefault(pSourcePath, List.of()).stream().map(Pattern::compile).toList();
+    StringBuilder lOut = new StringBuilder();
+    int lSkipLevel = 0;
+    for (String lLine : lContent.split("\n", -1)) {
+      Matcher lHeading = Pattern.compile("^(#+)\\s+(.*?)\\s*$").matcher(lLine);
+      if (lHeading.matches()) {
+        int lLevel = lHeading.group(1).length();
+        if (lSkipLevel > 0 && lLevel <= lSkipLevel) {
+          lSkipLevel = 0;
+        }
+        if (lSkipLevel == 0 && lSections.contains(lHeading.group(2))) {
+          lSkipLevel = lLevel;
+        }
+      }
+      if (lSkipLevel > 0 || lLines.stream().anyMatch(p -> p.matcher(lLine).matches())) {
+        continue;
+      }
+      lOut.append(lLine).append('\n');
+    }
+    return lOut.toString();
+  }
+
+  static String applyGlobalReplacements( String pText ) {
+    String lText = pText;
+    for (String[] lReplacement : GLOBAL_REPLACEMENTS) {
+      lText = lText.replaceAll(lReplacement[0], lReplacement[1]);
+    }
+    return lText;
   }
 
   static String siteUrl( String pSourcePath ) {
@@ -184,7 +289,9 @@ public class GenerateReferences {
 
   static final Pattern I_TAG = Pattern.compile("<i>(.*?)</i>");
 
-  static final Pattern LINK = Pattern.compile("\\]\\(([^)\\s]+)\\)");
+  static final Pattern LINK = Pattern.compile("\\[([^\\]]*)\\]\\(([^)\\s]+)\\)");
+
+  static final Pattern LINK_ONLY_ITEM = Pattern.compile("^\\s*[-*]\\s*\\[[^\\]]*\\]\\(([^)\\s]+)\\)\\s*$");
 
   String convertMarkdown( String pMarkdown, String pUrl, String pTarget ) {
     StringBuilder lOut = new StringBuilder();
@@ -211,6 +318,10 @@ public class GenerateReferences {
       // Line breaks in table cells become spaces, stand-alone line breaks disappear.
       lConverted = lConverted.trim().startsWith("|") ? BR.matcher(lConverted).replaceAll(" ")
           : BR.matcher(lConverted).replaceAll("");
+      Matcher lLinkOnly = LINK_ONLY_ITEM.matcher(lConverted);
+      if (lLinkOnly.matches() && EXCLUDED_LINK.equals(resolveLink(lLinkOnly.group(1), pUrl, pTarget))) {
+        continue;
+      }
       lConverted = rewriteLinks(lConverted, pUrl, pTarget);
       lOut.append(lConverted.isBlank() ? "" : lConverted).append('\n');
     }
@@ -221,7 +332,10 @@ public class GenerateReferences {
     Matcher lMatcher = LINK.matcher(pLine);
     StringBuilder lOut = new StringBuilder();
     while (lMatcher.find()) {
-      lMatcher.appendReplacement(lOut, Matcher.quoteReplacement("](" + resolveLink(lMatcher.group(1), pUrl, pTarget) + ")"));
+      String lResolved = resolveLink(lMatcher.group(2), pUrl, pTarget);
+      String lReplacement = EXCLUDED_LINK.equals(lResolved) ? lMatcher.group(1)
+          : "[" + lMatcher.group(1) + "](" + lResolved + ")";
+      lMatcher.appendReplacement(lOut, Matcher.quoteReplacement(lReplacement));
     }
     lMatcher.appendTail(lOut);
     return lOut.toString();
@@ -234,6 +348,9 @@ public class GenerateReferences {
     URI lResolved = URI.create(SITE + pUrl + "/").resolve(pLink.replace(" ", "%20"));
     String lPath = lResolved.getPath().replaceAll("/+$", "");
     String lFragment = lResolved.getFragment() != null ? "#" + lResolved.getFragment() : "";
+    if (isExcludedTarget(lPath)) {
+      return EXCLUDED_LINK;
+    }
     String lMapped = linkMap.get(lPath);
     if (lMapped == null && lPath.startsWith("/uml-modeling-guide/jmm/")) {
       lMapped = "jmm/index.md";
@@ -244,6 +361,16 @@ public class GenerateReferences {
       return lRelative.replace('\\', '/') + lFragment;
     }
     return SITE + lPath + lFragment;
+  }
+
+  static boolean isExcludedTarget( String pSitePath ) {
+    for (String lPage : EXCLUDED_PAGES) {
+      if (pSitePath.equals(siteUrl(lPage))) {
+        return true;
+      }
+    }
+    return pSitePath.startsWith("/uml-modeling-guide/jmm/")
+        && EXCLUDED_STEREOTYPES.contains(pSitePath.substring("/uml-modeling-guide/jmm/".length()));
   }
 
   // ---------------------------------------------------------------------------------------------------------------
@@ -344,7 +471,7 @@ public class GenerateReferences {
           if (lName.startsWith("base_")) {
             lStereotype.metaclasses.add(lName.substring("base_".length()));
           }
-          else {
+          else if (!EXCLUDED_TAGS.getOrDefault(lStereotype.name, Set.of()).contains(lName)) {
             lStereotype.tags.add(readTag(lAttribute, lById));
           }
         }
@@ -439,6 +566,9 @@ public class GenerateReferences {
 
   void writeJmm( Jmm pJmm ) throws IOException {
     for (Stereotype lStereotype : pJmm.stereotypes.values()) {
+      if (EXCLUDED_STEREOTYPES.contains(lStereotype.name)) {
+        continue;
+      }
       String lTarget = "jmm/" + lStereotype.name + ".md";
       String lUrl = "/uml-modeling-guide/jmm/" + lStereotype.name;
       StringBuilder lOut = new StringBuilder(GENERATED_NOTE).append('\n');
@@ -451,11 +581,11 @@ public class GenerateReferences {
       if (lStereotype.isAbstract) {
         lOut.append("- Abstract: can't be applied directly, only its specializations\n");
       }
-      if (!lStereotype.generals.isEmpty()) {
-        lOut.append("- Specializes: ").append(stereotypeLinks(lStereotype.generals)).append('\n');
+      if (!included(lStereotype.generals).isEmpty()) {
+        lOut.append("- Specializes: ").append(stereotypeLinks(included(lStereotype.generals))).append('\n');
       }
-      if (!lStereotype.specials.isEmpty()) {
-        lOut.append("- Specialized by: ").append(stereotypeLinks(lStereotype.specials)).append('\n');
+      if (!included(lStereotype.specials).isEmpty()) {
+        lOut.append("- Specialized by: ").append(stereotypeLinks(included(lStereotype.specials))).append('\n');
       }
       lOut.append('\n');
       for (String lComment : lStereotype.comments) {
@@ -471,16 +601,21 @@ public class GenerateReferences {
       for (String lGeneral : allGenerals(pJmm, lStereotype)) {
         Stereotype lGeneralStereotype = pJmm.stereotypes.get(lGeneral);
         if (!lGeneralStereotype.tags.isEmpty()) {
-          lInherited.add("- from " + stereotypeLinks(List.of(lGeneral)) + ": "
+          String lFrom = EXCLUDED_STEREOTYPES.contains(lGeneral) ? "«" + lGeneral + "»" : stereotypeLinks(List.of(lGeneral));
+          lInherited.add("- from " + lFrom + ": "
               + String.join(", ", lGeneralStereotype.tags.stream().map(t -> "`" + t.name + "`").toList()));
         }
       }
       if (!lInherited.isEmpty()) {
         lOut.append("## Inherited tagged values\n\n").append(String.join("\n", lInherited)).append("\n\n");
       }
-      write(lTarget, lOut.toString().strip() + "\n");
+      write(lTarget, applyGlobalReplacements(lOut.toString()).strip() + "\n");
     }
     writeJmmIndex(pJmm);
+  }
+
+  static List<String> included( List<String> pStereotypes ) {
+    return pStereotypes.stream().filter(n -> !EXCLUDED_STEREOTYPES.contains(n)).toList();
   }
 
   static List<String> allGenerals( Jmm pJmm, Stereotype pStereotype ) {
@@ -557,13 +692,15 @@ public class GenerateReferences {
       Stereotype lStereotype = pJmm.stereotypes.get(lName);
       Path lGroupPage = website.resolve("uml-modeling-guide/jmm/" + lName + ".md");
       if (lStereotype != null) {
-        pResult.add(lStereotype.name);
+        if (!EXCLUDED_STEREOTYPES.contains(lStereotype.name)) {
+          pResult.add(lStereotype.name);
+        }
       }
       else if (Files.exists(lGroupPage)) {
         Matcher lMentioned = Pattern.compile("«([A-Za-z0-9]+)»").matcher(Files.readString(lGroupPage));
         while (lMentioned.find()) {
           Stereotype lMentionedStereotype = pJmm.stereotypes.get(lMentioned.group(1));
-          if (lMentionedStereotype != null) {
+          if (lMentionedStereotype != null && !EXCLUDED_STEREOTYPES.contains(lMentionedStereotype.name)) {
             pResult.add(lMentionedStereotype.name);
           }
         }
@@ -613,6 +750,7 @@ public class GenerateReferences {
     }
     Set<String> lOthers = new LinkedHashSet<>(pJmm.stereotypes.keySet());
     lOthers.removeAll(lListed);
+    lOthers.removeAll(EXCLUDED_STEREOTYPES);
     if (!lOthers.isEmpty()) {
       lGroups.put("Further stereotypes (not in the website menu, mostly internal or abstract)", lOthers);
     }
@@ -668,6 +806,7 @@ public class GenerateReferences {
         .append("`## 9219`. `{0}`, `{1}` ... in the message are replaced by the affected model element and details.\n\n");
     lOut.append("Codes below 9100 are technical errors of JEAF Generator itself (files, templates, configuration), ")
         .append("codes from 9100 on are results of the model checks.\n\n");
+    lMessages.removeIf(m -> EXCLUDED_CHECKS.contains(m.getAttribute("messageID")));
     for (Element lMessage : lMessages) {
       String lId = lMessage.getAttribute("messageID");
       String lType = lMessage.getAttribute("type");
@@ -683,7 +822,7 @@ public class GenerateReferences {
         lOut.append("Explanation from the website: ").append(lExplanation).append("\n\n");
       }
     }
-    write("checks.md", lOut.toString().strip() + "\n");
+    write("checks.md", applyGlobalReplacements(lOut.toString()).strip() + "\n");
     return lMessages.size();
   }
 

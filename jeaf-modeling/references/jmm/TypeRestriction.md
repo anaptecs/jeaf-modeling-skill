@@ -31,7 +31,3 @@ Type `Boolean`, multiplicity `1`, default `true`
 Tagged value defines if subtypes of the configured `allowedTypes` should be treated as a match as well. This flag has no effect on `notAllowedTypes` which are always matched using the exact runtime type.
 
 If set to `true` (default) subclasses of a configured allowed type are treated the same way as the configured type itself. If set to `false` only objects whose exact runtime type matches one of the configured allowed types are taken into account, so subclasses of a configured type are not considered automatically.
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`

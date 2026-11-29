@@ -7,7 +7,3 @@
 - Specializes: [«Validation»](Validation.md)
 
 Stereotype `«NotEmpty»` defines that a string, collection, map or array must not be `null` or empty (`@NotEmpty` of Jakarta Bean Validation).
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`

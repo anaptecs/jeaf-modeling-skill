@@ -5,18 +5,38 @@
 
 JEAF Generator also support of [Java Bean Validation (JSR-380)](https://beanvalidation.org/2.0-jsr380/ "https://beanvalidation.org/2.0-jsr380/"). This means that for every constraint of defined by Java Bean validation there also is a matching stereotype that can be used in UML model.
 
-| **Stereotype**          | `«Size»`, `«PositiveOrZero»`, `«Positive»`, `«Pattern»`, `«Email»`, `«PastOrPresent»`, `«Past»`, `«Null»`, `«NotNull»`, `«NotEmpty»`, `«NotBlank»`, `«NegativeOrZero»`, `«Negative»`, `«FutureOrPresent»`, `«Future»`, `«AssertTrue»`, `«AssertFalse»`, `«Digits»`, `«Valid»`, `«DecimalMin»`, `«DecimalMax»`, `«Min»`, `«Max»`, `«CustomValidation»`, `«CustomConstraint»` |                                                                                                                                                                                               |
+| **Stereotype**          | `«Size»`, `«PositiveOrZero»`, `«Positive»`, `«Pattern»`, `«Email»`, `«PastOrPresent»`, `«Past»`, `«NotNull»`, `«NotEmpty»`, `«NotBlank»`, `«NegativeOrZero»`, `«Negative»`, `«FutureOrPresent»`, `«Future»`, `«AssertTrue»`, `«AssertFalse»`, `«Digits»`, `«Valid»`, `«DecimalMin»`, `«DecimalMax»`, `«Min»`, `«Max»`, `«CustomValidation»`, `«CustomConstraint»` |                                                                                                                                                                                               |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Applicable Elements** | Parameter, Property Stereotype `«Valid»` also for Class                                                                                                                                                                                                                                                                                                                  |                                                                                                                                                                                               |
 | **Tagged Values**       |                                                                                                                                                                                                                                                                                                                                                                             |                                                                                                                                                                                               |
 | **Name**                | **Type**                                                                                                                                                                                                                                                                                                                                                                    | **Description**                                                                                                                                                                               |
-| `severity`              | `Severity`                                                                                                                                                                                                                                                                                                                                                                  | Attribute is used to define the severity if the validation fails. Possible values are: `Info`, `Warning`, `Error` and `NotUsed`                                                               |
-| `errorCode`             | `int`                                                                                                                                                                                                                                                                                                                                                                       | Instead of using hard coded error message for validations JEAF  Framework also supports to define a JEAF X-Fun `LocalizationID`. Using the id it is possible to use localized error messages. |
 
-Additional tagged values may be supported depending on the constraint. Those additional tagged values are equivalent to the possibilities as defined by the Java annotations (see https://javadoc.io/doc/javax.validation/validation-api/latest/index.html )
+Some constraints have further tagged values. They are generated as the attributes of the matching annotation (see https://jakarta.ee/specifications/bean-validation/).
+
+| **Stereotype**                  | **Tagged Value** | **Type**  | **Description** |
+| ------------------------------- | ---------------- | --------- | --------------- |
+| `«Size»`                        | `min`            | `int`     | Minimum size. Default `-1` means not set, then `min = 0` is generated. |
+| `«Size»`                        | `max`            | `int`     | Maximum size. Default `-1` means not set, then `max = Integer.MAX_VALUE` is generated. |
+| `«Min»`                         | `minValue`       | `int`     | Minimum value (`value` of `@Min`). |
+| `«Max»`                         | `maxValue`       | `int`     | Maximum value (`value` of `@Max`). |
+| `«DecimalMin»`                  | `minValue`       | `String`  | Minimum value as decimal number (`value` of `@DecimalMin`). |
+| `«DecimalMin»`                  | `inclusive`      | `Boolean` | Defines whether the minimum value is allowed. Default `true`. |
+| `«DecimalMax»`                  | `maxValue`       | `String`  | Maximum value as decimal number (`value` of `@DecimalMax`). |
+| `«DecimalMax»`                  | `inclusive`      | `Boolean` | Defines whether the maximum value is allowed. Default `true`. |
+| `«Digits»`                      | `integer`        | `int`     | Maximum number of integral digits. |
+| `«Digits»`                      | `fraction`       | `int`     | Maximum number of fractional digits. |
+| `«Pattern»`, `«Email»`          | `regexp`         | `String`  | Regular expression the value has to match. Optional for `«Email»`. |
+| `«Pattern»`, `«Email»`          | `flags`          | `Flag`    | Flags of the regular expression (multi-valued), e.g. `CASE_INSENSITIVE`. |
 
 ## Custom Bean Validation Constraints
 
 In addition to the already predefined constraints Java Bean Validation also supports to use custom validations.
 
-TBD: Define how to use and model custom constraints
+To model a custom constraint, define a stereotype in your own UML profile and apply stereotype `«CustomConstraint»` to it:
+
+| **Tagged Value** | **Type** | **Description** |
+| ---------------- | -------- | --------------- |
+| `className`      | `String` | Fully qualified name of the annotation that is generated for the custom constraint, e.g. `com.example.validation.ValidCustomerNumber`. |
+| `validatedBy`    | `String` | Fully qualified names of the classes that implement the validation (`ConstraintValidator`), multi-valued. |
+
+If the package of the stereotype matches the package whitelist (`packages`), JEAF Generator generates the annotation class with `@Constraint(validatedBy = ...)`. The tagged values of your stereotype become attributes of the annotation, together with the standard attributes `message`, `groups` and `payload`. Wherever the stereotype is applied in the model, the annotation is generated with the tagged values of that element. The validator classes themselves have to be implemented by you.

@@ -91,8 +91,8 @@ subsidiaries. This skill is not affiliated with or endorsed by Dassault Système
     class) or by the association itself.
 - **Attribute vs. association**: use an attribute for simple values (primitive types, enumerations, data types), an
   association for relations to other classes of the model. Both end up as properties of the class.
-- **Dependency** (dashed arrow): an element uses another one. Many JMM stereotypes are applied to dependencies, for
-  example «ObjectMapping» or the dependencies from an «OpenAPI3Specification» to the packages it contains. The direction
+- **Dependency** (dashed arrow): an element uses another one. JMM uses dependencies for example from an
+  «OpenAPI3Specification» to the packages and REST resources it contains. The direction
   matters: from the client (the one that uses) to the supplier.
 - **Usage** is a dependency with the meaning "requires".
 
@@ -106,8 +106,8 @@ subsidiaries. This skill is not affiliated with or endorsed by Dassault Système
 ## Interfaces and components
 
 - **Interfaces** define operations without implementation, for example services and REST resources in JEAF.
-- **Components** structure the system into deployable parts; JEAF uses them for example for JEAF components and
-  OpenAPI specifications.
+- **Components** structure the system into deployable parts; JEAF uses them for example for OpenAPI specifications
+  («OpenAPI3Specification») and OpenAPI servers («OpenAPIServer»).
 
 ## Profiles, stereotypes and tagged values
 

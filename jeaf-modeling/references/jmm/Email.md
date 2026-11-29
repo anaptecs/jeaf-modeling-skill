@@ -22,7 +22,3 @@ Type `String`, multiplicity `1`
 Type `Flag`, multiplicity `0..*`
 
 Values: `UNIX_LINES`, `CASE_INSENSITIVE`, `COMMENTS`, `MULTILINE`, `DOTALL`, `UNICODE_CASE`, `CANON_EQ`
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`

@@ -5,6 +5,6 @@ The reference files were generated on 2026-11-29 from:
 
 - JMM profile: JMM 2.14.0 (requires JEAF Generator 1.32.0 or higher), commit 93133d4 of 2026-11-27
 - JEAF Generator messages: commit c938450 of 2026-11-29
-- Website jeaf-generator.io: commit 4702d3a of 2026-11-28
+- Website jeaf-generator.io: commit b9bdac7 of 2026-11-29
 
 If the model of the user uses an older or newer JMM version (see `ModelQuery.java info`), stereotypes or tagged values may differ from these files.

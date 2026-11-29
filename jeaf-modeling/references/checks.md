@@ -317,51 +317,11 @@ Message: «{0}» '{1}' has method(s) where at least one parameter does not have 
 
 All parameters within the UML model need to have a type. Otherwise code generation is not possible.
 
-## 9131 ONLY_ONE_RETURN_PARAM_PER_ACTIVITY (Error)
-
-Message: «JEAFActivity» '{0}' must define exactly one return parameter. Activity has {1} return parameters.
-
-When modeling activities you have to ensure that each «JEAFActivity» does not have more than one return parameter.
-
-Explanation from the website: When modeling activities you have to ensure that each `«JEAFActivity»` does not have more than one return parameter.
-
-## 9132 NO_LAYER_DEFINED (Error)
-
-Message: «JEAFComponent» '{0}' must have defined a layer.
-
-When modeling «JEAFComponents» you have to ensure that each component has defined a layer.
-
-Explanation from the website: When modeling `«JEAFComponents»` you have to ensure that each component has defined a layer.
-
-## 9133 NO_VALID_CLASS_ID (Error)
-
-Message: «PersistentObject» '{0}' must have a class id > 0. Current value for class id is '{1}'.
-
-Class that are modeled as «PersistentObject» must have a so called "class id" with a value greater zero.
-
-Explanation from the website: Class that are modeled as `«PersistentObject»` must have a so called "class id" with a value greater zero.
-
-## 9134 STEREOTYPE_ROLE_NOT_SET_ON_BOTH_ENDS (Error)
-
-Message: Only association end '{0}' has applied sterotype «Role», but not on opposite end '{1}'. Please ensure that stereotype «Role» is either applied on both ends or on none of them.
-
-When modeling persistent classes and their associations it is required that either both ends of an association have applied stereotype «Role» or none of them.
-
-Explanation from the website: When modeling persistent classes and their associations it is required that either both ends of an association have applied stereotype `«Role»` or none of them.
-
 ## 9135 NO_ROLE_NAME_FOR_ASSOCIATION (Error)
 
 Message: Association '{0} -> {1}' must have a role name on the navigable association end.
 
 When modeling associations between classes then it is required that navigable associations ends have set a role name. Otherwise code generation is not possible.
-
-## 9136 INVALID_OBJECT_MAPPING (Error)
-
-Message: «ObjectMapping» between properties '{0}' and '{1}' is invalid. {2}
-
-«ObjectMapping» is invalid according to the error message
-
-Explanation from the website: `«ObjectMapping»` is invalid according to the error message
 
 ## 9137 DECIMAL_MIN_VALUE_MISSING (Error)
 
@@ -544,14 +504,6 @@ Message: «OpenAPIDataType» '{0}' is not immutable. At least one property is no
 
 JEAF Generator supports so called OpenAPI Data Types. They can be used a strong type representation for basic types. For OpenAPI Data Types it is strongly recommended that they are immutable.
 
-## 9160 EITHER_POJO_OR_SERVICE_OBJECT (Error)
-
-Message: Model element '{0}' has applied stereotypes «POJO» and «ServiceObject». However both stereotypes can not be assigned to the same model element at the same time. Please fix your UML model.
-
-And model element can either be marked with stereotype «POJO» or «ServiceObject» but not both of them a the same time.
-
-Explanation from the website: And model element can either be marked with stereotype `«POJO»` or `«ServiceObject»` but not both of them a the same time.
-
 ## 9161 INCOMPLETE_DEPRECATION (Error)
 
 Message: Model element '{0}' is marked as deprecated. However at least one of the following information is not provided: "description, "since" or "removedWith"
@@ -680,10 +632,10 @@ JEAF Generator detected that there is a class with a broken template binding. Pl
 
 Message: Class '{0}' has optional property '{1}' that uses a primitive type. Due to an explicitly enabled check in your Maven configuration it is required that there is an explicit default value for all optional primitive properties.
 
-JEAF Generator detected that there is an optional primitive property without explicit default value in a class with stereotype «POJO» or «ServiceObject».
+JEAF Generator detected that there is an optional primitive property without explicit default value in a class with stereotype «POJO».
 This check was excplitily enabled in your Maven configuration using configuration parameter "enforceExplicitDefaultValueForOptionalPrimitives".
 
-Explanation from the website: JEAF Generator detected that there is an optional primitive property without explicit default value in a class with stereotype «POJO» or «ServiceObject». This check was explicitly enabled in your Maven configuration using configuration parameter `enforceExplicitDefaultValueForOptionalPrimitives`.
+Explanation from the website: JEAF Generator detected that there is an optional primitive property without explicit default value in a class with stereotype «POJO». This check was explicitly enabled in your Maven configuration using configuration parameter `enforceExplicitDefaultValueForOptionalPrimitives`.
 
 ## 9180 OPERATION_WITH_OPTIONAL_PRIMITIVE (Error)
 

@@ -69,4 +69,29 @@ class SkillStructureTest {
     }
     assertTrue(lBroken.isEmpty(), "broken links:\n" + String.join("\n", lBroken));
   }
+
+  @Test
+  void excludedContentIsNotPartOfTheSkill( ) throws IOException {
+    for (String lStereotype : GenerateReferences.EXCLUDED_STEREOTYPES) {
+      assertTrue(Files.notExists(SKILL.resolve("references/jmm/" + lStereotype + ".md")), "page of «" + lStereotype + "»");
+    }
+    Pattern lExcluded = Pattern.compile("«(" + String.join("|", GenerateReferences.EXCLUDED_STEREOTYPES) + ")»");
+    List<String> lFound = new ArrayList<>();
+    try (Stream<Path> lFiles = Files.walk(SKILL)) {
+      for (Path lFile : lFiles.filter(p -> p.toString().endsWith(".md")).toList()) {
+        String lContent = Files.readString(lFile, StandardCharsets.UTF_8);
+        Matcher lMatcher = lExcluded.matcher(lContent);
+        while (lMatcher.find()) {
+          lFound.add(lFile + ": " + lMatcher.group());
+        }
+        if (lFile.startsWith(SKILL.resolve("references/jmm")) && lContent.matches("(?s).*`(severity|errorCode)`.*")) {
+          lFound.add(lFile + ": severity / errorCode");
+        }
+      }
+    }
+    assertTrue(lFound.isEmpty(), "excluded content found:\n" + String.join("\n", lFound));
+    for (String lCheck : GenerateReferences.EXCLUDED_CHECKS) {
+      assertTrue(!Files.readString(SKILL.resolve("references/checks.md")).contains("## " + lCheck + " "), "check " + lCheck);
+    }
+  }
 }

@@ -7,7 +7,3 @@
 - Specializes: [«Validation»](Validation.md)
 
 Stereotype `«Valid»` defines that the referenced object is validated as well (cascaded validation, `@Valid` of Jakarta Bean Validation).
-
-## Inherited tagged values
-
-- from [«Validation»](Validation.md): `severity`, `errorCode`
