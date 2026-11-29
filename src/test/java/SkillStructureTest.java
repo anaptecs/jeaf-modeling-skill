@@ -1,0 +1,72 @@
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+
+import org.junit.jupiter.api.Test;
+
+/**
+ * Checks the skill directory against the Agent Skills specification and for broken links between its files.
+ */
+class SkillStructureTest {
+  static final Path SKILL = Path.of("jeaf-modeling");
+
+  static String frontMatterValue( String pFrontMatter, String pKey ) {
+    Matcher lMatcher = Pattern.compile("(?m)^" + pKey + ":\\s*(.*)$").matcher(pFrontMatter);
+    return lMatcher.find() ? lMatcher.group(1).trim() : null;
+  }
+
+  @Test
+  void frontMatterFollowsTheSpecification( ) throws IOException {
+    String lSkill = Files.readString(SKILL.resolve("SKILL.md"), StandardCharsets.UTF_8);
+    assertTrue(lSkill.startsWith("---\n"), "SKILL.md must start with YAML front matter");
+    String lFrontMatter = lSkill.substring(4, lSkill.indexOf("\n---", 4));
+    String lName = frontMatterValue(lFrontMatter, "name");
+    assertEquals(SKILL.getFileName().toString(), lName, "name must match the directory");
+    assertTrue(lName.matches("[a-z0-9]+(-[a-z0-9]+)*") && lName.length() <= 64, "invalid name " + lName);
+    String lDescription = frontMatterValue(lFrontMatter, "description");
+    assertTrue(lDescription != null && !lDescription.isEmpty() && lDescription.length() <= 1024,
+        "description must have 1 to 1024 characters");
+    String lCompatibility = frontMatterValue(lFrontMatter, "compatibility");
+    assertTrue(lCompatibility == null || lCompatibility.length() <= 500, "compatibility has more than 500 characters");
+    assertTrue(lSkill.split("\n").length < 500, "SKILL.md should have less than 500 lines");
+  }
+
+  @Test
+  void generatedReferencesExist( ) {
+    for (String lFile : List.of("jmm/index.md", "jmm/RESTOperation.md", "checks.md", "versions.md", "uml-magicdraw.md",
+        "jma/modeling-assistant.md", "guidelines/common-modeling-guidelines.md")) {
+      assertTrue(Files.exists(SKILL.resolve("references").resolve(lFile)), "missing reference file " + lFile);
+    }
+  }
+
+  @Test
+  void relativeLinksResolve( ) throws IOException {
+    Pattern lLink = Pattern.compile("\\]\\(([^)\\s]+)\\)");
+    List<String> lBroken = new ArrayList<>();
+    try (Stream<Path> lFiles = Files.walk(SKILL)) {
+      for (Path lFile : lFiles.filter(p -> p.toString().endsWith(".md")).toList()) {
+        Matcher lMatcher = lLink.matcher(Files.readString(lFile, StandardCharsets.UTF_8));
+        while (lMatcher.find()) {
+          String lTarget = lMatcher.group(1);
+          if (lTarget.matches("^[a-zA-Z][a-zA-Z0-9+.-]*:.*") || lTarget.startsWith("#")) {
+            continue;
+          }
+          Path lResolved = lFile.getParent().resolve(lTarget.replaceAll("#.*$", "")).normalize();
+          if (!Files.exists(lResolved)) {
+            lBroken.add(lFile + " -> " + lTarget);
+          }
+        }
+      }
+    }
+    assertTrue(lBroken.isEmpty(), "broken links:\n" + String.join("\n", lBroken));
+  }
+}

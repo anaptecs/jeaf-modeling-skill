@@ -1,10 +1,5 @@
-# This workflow will build a Java project with Maven, and cache/restore any dependencies to improve the workflow execution time
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-java-with-maven
-
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
+# Release of the skill: Maven release (version, tag, next development version) and a draft GitHub release with the
+# ZIP of the skill. The release notes are written in the draft before it is published. No Maven Central.
 
 name: Maven Release Build
 
@@ -20,10 +15,49 @@ on:
         required: true
         type: string
 
+permissions:
+  contents: write
+
+env:
+  RELEASE_VERSION: ${{ inputs.releaseVersion }}
+  TAG_NAME: ${{ inputs.tagName }}
+
 jobs:
-  build:
-    uses: anaptecs/jeaf-project-parent/.github/workflows/maven-release-main-template.yml@main
-    with:
-      releaseVersion: ${{ inputs.releaseVersion }}
-      tagName: ${{ inputs.tagName }}
-    secrets: inherit
+  release:
+    runs-on: ubuntu-24.04-arm
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v5
+
+    - name: Cache local Maven repository
+      uses: actions/cache@v5
+      with:
+        path: ~/.m2/repository
+        key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+        restore-keys: maven-${{ runner.os }}-
+
+    - name: Set up JDK 17
+      uses: actions/setup-java@v5
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+
+    - name: Enforce Maven 3.9.*
+      uses: stCarolas/setup-maven@v5
+      with:
+        maven-version: 3.9.16
+
+    - name: Configure git user
+      run: |
+        git config --global user.email "jeaf@anaptecs.de"
+        git config --global user.name "JEAF Development Team"
+
+    - name: Maven release
+      run: mvn -Darguments="-Duser.country=DE -Duser.language=de -Duser.timezone=Europe/Berlin" -DreleaseVersion=$RELEASE_VERSION -Dtag=$TAG_NAME --batch-mode release:prepare release:perform
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Draft GitHub release with the ZIP of the skill
+      run: gh release create "$TAG_NAME" "target/checkout/target/jeaf-modeling-skill-$RELEASE_VERSION.zip" --draft --verify-tag --title "JEAF Modeling Skill $RELEASE_VERSION" --generate-notes
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

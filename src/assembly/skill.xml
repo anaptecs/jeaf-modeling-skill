@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.2.0 https://maven.apache.org/xsd/assembly-2.2.0.xsd">
+	<id>skill</id>
+	<formats>
+		<format>zip</format>
+	</formats>
+	<!-- The ZIP contains the skill directory itself, as Copilot and Claude expect it. -->
+	<includeBaseDirectory>false</includeBaseDirectory>
+	<fileSets>
+		<fileSet>
+			<directory>jeaf-modeling</directory>
+			<outputDirectory>jeaf-modeling</outputDirectory>
+			<excludes>
+				<exclude>**/.DS_Store</exclude>
+				<exclude>**/.claude/**</exclude>
+			</excludes>
+		</fileSet>
+		<fileSet>
+			<directory>${project.basedir}</directory>
+			<outputDirectory>jeaf-modeling</outputDirectory>
+			<includes>
+				<include>LICENSE</include>
+			</includes>
+		</fileSet>
+	</fileSets>
+</assembly>
