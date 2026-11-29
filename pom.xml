@@ -143,12 +143,31 @@
 				</executions>
 			</plugin>
 
-			<!-- ZIP of the skill directory, attached to the GitHub release (see .github/workflows/release.yml). -->
+			<!-- ZIP of the skill directory, attached to the GitHub release (see .github/workflows/maven-release-main.yml). -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-assembly-plugin</artifactId>
 				<version>${maven-assembly-plugin.version}</version>
 				<executions>
+					<execution>
+						<id>plugin-zip</id>
+						<phase>package</phase>
+						<goals>
+							<goal>single</goal>
+						</goals>
+						<configuration>
+							<!-- Contents of the ZIP: Claude plugin jeaf-modeling with the skill -->
+							<descriptors>
+								<descriptor>src/assembly/plugin.xml</descriptor>
+							</descriptors>
+							<!-- Name of the ZIP: jeaf-modeling-plugin-<version>.zip -->
+							<finalName>jeaf-modeling-plugin-${project.version}</finalName>
+							<!-- No suffix with the assembly id in the file name -->
+							<appendAssemblyId>false</appendAssemblyId>
+							<!-- Not attached to the Maven build, only uploaded to the GitHub release -->
+							<attach>false</attach>
+						</configuration>
+					</execution>
 					<execution>
 						<id>skill-zip</id>
 						<phase>package</phase>

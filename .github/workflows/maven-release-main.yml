@@ -1,5 +1,5 @@
 # Release of the skill: Maven release (version, tag, next development version) and a draft GitHub release with the
-# ZIP of the skill. The release notes are written in the draft before it is published. No Maven Central.
+# ZIP of the skill and the Claude plugin. The release notes are written in the draft before it is published. No Maven Central.
 
 name: Maven Release Build
 
@@ -57,7 +57,7 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-    - name: Draft GitHub release with the ZIP of the skill
-      run: gh release create "$TAG_NAME" "target/checkout/target/jeaf-modeling-skill-$RELEASE_VERSION.zip" --draft --verify-tag --title "JEAF Modeling Skill $RELEASE_VERSION" --generate-notes
+    - name: Draft GitHub release with the ZIPs of the skill and the plugin
+      run: gh release create "$TAG_NAME" "target/checkout/target/jeaf-modeling-skill-$RELEASE_VERSION.zip" "target/checkout/target/jeaf-modeling-plugin-$RELEASE_VERSION.zip" --draft --verify-tag --title "JEAF Modeling Skill $RELEASE_VERSION" --generate-notes
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

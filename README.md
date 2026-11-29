@@ -25,7 +25,10 @@ Download `jeaf-modeling-skill-<version>.zip` from the [releases](../../releases)
 | --- | --- | --- |
 | GitHub Copilot (VS Code, Visual Studio, JetBrains, Copilot CLI, Copilot cloud agent) | `.github/skills/jeaf-modeling-skill` | `~/.copilot/skills/jeaf-modeling-skill` |
 | Claude Code | `.claude/skills/jeaf-modeling-skill` | `~/.claude/skills/jeaf-modeling-skill` |
-| Claude (claude.ai, Claude Desktop) | | Upload the ZIP under Customize → Skills (code execution has to be switched on under Settings → Capabilities) |
+| Claude (claude.ai, Claude Desktop) | | Upload `jeaf-modeling-plugin-<version>.zip` under Customize → Plugins → Add → Upload plugin; it is shown as "JEAF Modeling Skill". Code execution has to be switched on under Settings → Capabilities. |
+
+For Claude the release also contains `jeaf-modeling-plugin-<version>.zip`, a Claude plugin with the same skill.
+Uploading the skill ZIP under Customize → Skills works as well, but the skill is then shown as "Jeaf modeling skill".
 
 Copilot also reads skills from `.claude/skills`, so one copy in a project serves both. The assistant uses the skill
 automatically when a question is about modeling with JEAF; in VS Code `/skills` shows the installed skills.
