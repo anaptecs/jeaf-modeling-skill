@@ -83,15 +83,25 @@ the selection in the containment tree and in diagrams and shows the properties t
 are normal MagicDraw changes (Undo, part of the next commit) as soon as a field is left. Locked elements, elements of
 used projects and MagicDraw Reader are read-only (tooltip shows why).
 
-| Element | What the view JEAF sets |
+The view JEAF covers the settings needed in most cases. A tagged value that isn't listed here is a special case: set
+it in MagicDraw's Specification window (property group **Tags**), see the stereotype in [jmm/index.md](jmm/index.md).
+
+| Element | What the view JEAF sets (stereotypes and tagged values) |
 | --- | --- |
-| Class | Package, name, parent class, abstract / final, OpenAPI («OpenAPIType», «OpenAPIDataType», «BeanParam»), Java («POJO» with its most used tagged values), documentation in Markdown |
-| Property | Name, default value, type, multiplicity with ordered / unique and the resulting Java declaration, final, transient, derived, validations (e.g. «Size(min = 0, max = 50)»), REST parameter type and name for properties of a «BeanParam» |
-| Enumeration / literal | «OpenAPIEnumeration», «JEAFEnumeration», extensible and dynamic literals; per literal the values of the enumeration's attributes |
-| Interface | Type none / «JEAFService» / «RESTResource» (applies «JEAFService» too), path or operation path prefix (error icon for a path without leading `/`) |
-| Operation | HTTP method (applies «RESTOperation»), path with the resulting REST operation (e.g. `POST /bookings:createBooking`), status code; one tab per parameter with type, multiplicity, validations, REST parameter type (Body, PathParam, QueryParam, HeaderParam) |
-| «OpenAPI3Specification» | Packages, REST resources, tags and specifications it depends on (dependencies are created with «OpenAPISpecReference»); warnings for packages that belong to several specifications and dependencies that aren't needed; tabs Dependencies and Usages show the tree |
-| All supported elements, tab Lifecycle | Alternate names («Alias»), deprecation («JEAFDeprecated») or Breaking Change («BreakingChange») with since and description, compatibility group |
+| Class | Package, name, parent class ("..."), abstract / final; **OpenAPI:** none, «OpenAPIType», «OpenAPIDataType» or «BeanParam»; **Java:** «POJO» with `hasCustomImplementation`, `customizeGenericBuilder`, `technicalBaseClass`, `suppressSubtypesMapping`; documentation in Markdown |
+| Property | Name and default value (drop-down list for enumerations), type ("..."), multiplicity with ordered / unique and the resulting Java declaration, final, transient («Transient»), derived (Java only or Java and OpenAPI); **validations** such as «Size(min = 0, max = 50)», «NotNull», «Pattern», only those that fit the type, changed in a dialog; for properties of a «BeanParam» the REST parameter type («PathParam», «QueryParam», «HeaderParam», «NoRESTParam») and name; documentation |
+| Enumeration | Package, name; **OpenAPI:** «OpenAPIEnumeration» with `inline`; **Java:** «JEAFEnumeration» with `hasCustomImplementation`; literals `extensibleEnum` and `hasDynamicLiterals`; documentation |
+| Enumeration literal | Name and the value of each attribute of the enumeration (slots), documentation |
+| Interface | Package, name, type none / «JEAFService» / «RESTResource» (applies «JEAFService» too); for «RESTResource» `path` or `operationPathPrefix` (exclusive; error icon for a path without leading `/`); applying «RESTResource» sets `produces` and `consumes` to `APPLICATION_JSON` (shown read-only) |
+| Operation | Name with the Java signature; for operations of a «RESTResource» or «JEAFService»: HTTP method GET, POST, PUT, PATCH or DELETE (applies «RESTOperation»), `path` with the resulting REST operation below it (e.g. `POST /bookings:createBooking`), `statusCode` (DEFAULT and the 2xx codes); documentation; one tab per parameter and the tab Return with type and multiplicity of the return value |
+| Parameter | Name, type ("..."), multiplicity with ordered / unique and the Java declaration, validations; for parameters of a «RESTOperation» the REST parameter type (Body, «PathParam», «QueryParam», «HeaderParam»; BeanParam if the type is a «BeanParam») and name; documentation |
+| «OpenAPI3Specification» | Package, name, resource name; packages, REST resources, tags and the specifications it depends on (each changed with "...", dependencies to specifications get «OpenAPISpecReference»); warnings for packages in several specifications and for dependencies that aren't needed; tabs Dependencies and Usages show the tree |
+| Compatibility group / info | Compatibility info of the group, base version, go live date, end of life date, first incompatible version, validation groups, linked elements |
+| Tab Lifecycle (all supported elements) | Alternate names («Alias»), status none / «BreakingChange» / «JEAFDeprecated» with `since` and description, compatibility group, for properties the validations of the compatibility group |
+
+Not in the view JEAF, so set in the Specification window: for example `produces` / `consumes` other than JSON,
+`async` of «RESTOperation», further tagged values of «POJO» such as `readOnly`, `validateOnBuild` or `ofMethod`,
+`location` of «OpenAPISpecReference», «Example», «Ignore» and the stereotypes for Maven projects and release notes.
 
 ## Deprecations, Breaking Changes and ToDos
 

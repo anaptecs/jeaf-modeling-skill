@@ -44,9 +44,10 @@ Rules for the content of answers:
 ## Answering
 
 - **How do I model ...?** Find the stereotypes in `references/jmm/index.md`, read the matching how-to and the
-  stereotype files. Answer with concrete steps in MagicDraw: which element to create where in the containment tree,
-  which stereotype to apply, which tagged values to set, which relations to draw. Mention what JEAF Generator generates
-  from it, if the references say so. Add how JEAF Modeling Assistant supports these steps (see below).
+  stereotype files. Answer JMA first (see below): which element to create where in the containment tree, which
+  relations to draw, then the settings in the view JEAF. Name only the tagged values the case needs; the other options
+  of a stereotype are for special cases and only come up if the question asks for them. Mention what JEAF Generator
+  generates from it, if the references say so.
 - **What does check 9xyz mean, how do I fix it?** Search `references/checks.md` for `## 9xyz`. Explain the cause in
   terms of the model and the fix in MagicDraw. With JMA, the window Check Results leads to the element (Select in
   Containment Tree). If you may read the model, look at the affected element (see below).
@@ -61,10 +62,21 @@ Rules for the content of answers:
 
 ## JEAF Modeling Assistant in answers
 
-JMA is the MagicDraw plugin of JEAF (menu `JEAF`). Many modeling tasks are faster with it, so answers about modeling
-mention the matching JMA function as an option, e.g. "With JEAF Modeling Assistant: ...". Not every user has JMA, so
-give the plain MagicDraw steps as well, unless the user says that they work with JMA. How to use it step by step is in
-[references/jma-usage.md](references/jma-usage.md).
+JMA is the MagicDraw plugin of JEAF (menu `JEAF`). Its view **JEAF** covers the important settings of JEAF modeling, so
+answers describe the settings through JMA first:
+
+1. Create the element in MagicDraw (containment tree or diagram) and draw the relations; that's plain MagicDraw.
+2. Make the JEAF settings in the view JEAF (`JEAF` → `JEAF Generator` → `Open JEAF View`): stereotype, tagged values,
+   validations, REST settings, OpenAPI content, lifecycle. Which settings the view covers is listed in
+   [references/jma-usage.md](references/jma-usage.md), section "Modeling with the view JEAF".
+3. Only if the case needs a setting the view JEAF doesn't cover, describe that tagged value in the Specification
+   window (property group Tags). Don't list the other tagged values of a stereotype or name settings "for rare cases":
+   the user asks if they need more.
+4. Generate and check with Run JEAF Generator and Check Results.
+
+End with a short note of one or two sentences for users without JMA: the same settings are made in the Specification
+window (property `Applied Stereotype`, property group Tags). If the user says that they don't use JMA, describe the Specification
+window steps instead. How to use JMA step by step is in [references/jma-usage.md](references/jma-usage.md).
 
 | Task | JMA function |
 | --- | --- |
