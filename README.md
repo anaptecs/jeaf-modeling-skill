@@ -76,7 +76,9 @@ The documentation in the skill reflects the JMM, JEAF Generator and JMA versions
 
 ## Maintenance
 
-The files in `plugin/skills/jeaf-modeling-skill/references` are generated, except `uml-magicdraw.md`. Don't edit them; change the sources
+The files in `plugin/skills/jeaf-modeling-skill/references` are generated, except `uml-magicdraw.md` and
+`jma-usage.md`, which are written by hand (`jma-usage.md` describes the released version of JEAF Modeling Assistant
+and has to be updated with each of its releases). Don't edit them; change the sources
 and generate again:
 
 | Source | Repository |

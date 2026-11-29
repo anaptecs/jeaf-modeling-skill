@@ -27,7 +27,8 @@ general knowledge about them is often wrong. Load only the files you need.
 | XMI export from MagicDraw, MagicDraw as modeling tool, model-driven development | `references/guidelines/*.md` |
 | Check results and error codes of JEAF Generator (search for `## <code>`) | [references/checks.md](references/checks.md) |
 | Configuration of the JEAF Generator Maven plugin, what it generates by default | `references/generator/*.md` |
-| JEAF Modeling Assistant: functions, installation and settings, release notes | `references/jma/*.md` |
+| How to use JEAF Modeling Assistant: setup, daily workflow, view JEAF, Teamwork Cloud, environment, troubleshooting | [references/jma-usage.md](references/jma-usage.md) |
+| JEAF Modeling Assistant: all functions in detail, all settings, release notes | `references/jma/*.md` |
 | Versions the reference files were generated from | [references/versions.md](references/versions.md) |
 
 Rules for the content of answers:
@@ -52,7 +53,8 @@ Rules for the content of answers:
 - **Is this right? Review my model / element.** Compare with the stereotype files, the how-to and the mandatory rules
   of the modeling guidelines. Name concrete deviations and how to fix them; separate errors (mandatory rules, checks)
   from recommendations.
-- **Questions about JMA** (menu `JEAF` in MagicDraw): answer from `references/jma/`. JMA shortens the roundtrip:
+- **Questions about JMA** (menu `JEAF` in MagicDraw): start with `references/jma-usage.md` (tasks, workflow,
+  troubleshooting with causes and solutions), details in `references/jma/`. JMA shortens the roundtrip:
   run JEAF Generator from MagicDraw, check results, model lifecycle, ToDos, local Git changes, Teamwork Cloud branches.
 - **General UML or MagicDraw questions:** answer from `references/uml-magicdraw.md` and general UML knowledge. Menu
   names of MagicDraw differ slightly between versions; if you aren't sure about a menu path, describe what to look for.
@@ -61,8 +63,8 @@ Rules for the content of answers:
 
 JMA is the MagicDraw plugin of JEAF (menu `JEAF`). Many modeling tasks are faster with it, so answers about modeling
 mention the matching JMA function as an option, e.g. "With JEAF Modeling Assistant: ...". Not every user has JMA, so
-give the plain MagicDraw steps as well, unless the user says that they work with JMA. Details are in
-[references/jma/modeling-assistant.md](references/jma/modeling-assistant.md).
+give the plain MagicDraw steps as well, unless the user says that they work with JMA. How to use it step by step is in
+[references/jma-usage.md](references/jma-usage.md).
 
 | Task | JMA function |
 | --- | --- |

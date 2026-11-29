@@ -42,7 +42,7 @@ class SkillStructureTest {
 
   @Test
   void generatedReferencesExist( ) {
-    for (String lFile : List.of("jmm/index.md", "jmm/RESTOperation.md", "checks.md", "versions.md", "uml-magicdraw.md",
+    for (String lFile : List.of("jmm/index.md", "jmm/RESTOperation.md", "checks.md", "versions.md", "uml-magicdraw.md", "jma-usage.md",
         "jma/modeling-assistant.md", "guidelines/common-modeling-guidelines.md")) {
       assertTrue(Files.exists(SKILL.resolve("references").resolve(lFile)), "missing reference file " + lFile);
     }
