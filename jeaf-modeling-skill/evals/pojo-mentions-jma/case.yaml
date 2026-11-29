@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pojo-mentions-jma
+expected_outcome: |
+  Steps in MagicDraw for a class with «POJO», plus how JEAF Modeling Assistant helps (view JEAF, Run JEAF Generator).

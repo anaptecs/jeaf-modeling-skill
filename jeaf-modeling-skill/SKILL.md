@@ -45,7 +45,7 @@ Rules for the content of answers:
 - **How do I model ...?** Find the stereotypes in `references/jmm/index.md`, read the matching how-to and the
   stereotype files. Answer with concrete steps in MagicDraw: which element to create where in the containment tree,
   which stereotype to apply, which tagged values to set, which relations to draw. Mention what JEAF Generator generates
-  from it, if the references say so.
+  from it, if the references say so. Add how JEAF Modeling Assistant supports these steps (see below).
 - **What does check 9xyz mean, how do I fix it?** Search `references/checks.md` for `## 9xyz`. Explain the cause in
   terms of the model and the fix in MagicDraw. With JMA, the window Check Results leads to the element (Select in
   Containment Tree). If you may read the model, look at the affected element (see below).
@@ -56,6 +56,24 @@ Rules for the content of answers:
   run JEAF Generator from MagicDraw, check results, model lifecycle, ToDos, local Git changes, Teamwork Cloud branches.
 - **General UML or MagicDraw questions:** answer from `references/uml-magicdraw.md` and general UML knowledge. Menu
   names of MagicDraw differ slightly between versions; if you aren't sure about a menu path, describe what to look for.
+
+## JEAF Modeling Assistant in answers
+
+JMA is the MagicDraw plugin of JEAF (menu `JEAF`). Many modeling tasks are faster with it, so answers about modeling
+mention the matching JMA function as an option, e.g. "With JEAF Modeling Assistant: ...". Not every user has JMA, so
+give the plain MagicDraw steps as well, unless the user says that they work with JMA. Details are in
+[references/jma/modeling-assistant.md](references/jma/modeling-assistant.md).
+
+| Task | JMA function |
+| --- | --- |
+| Set the JEAF properties of a class, property, enumeration, interface, operation or parameter: stereotypes such as «POJO», «OpenAPIType», «RESTResource», tagged values, validations, multiplicity with the resulting Java declaration, documentation | View **JEAF** (`JEAF` → `JEAF Generator` → `Open JEAF View`): follows the selection and shows exactly these properties as a form |
+| Define the content of an OpenAPI specification (packages, REST resources, tags, dependent specifications) | View **JEAF** for the «OpenAPI3Specification», tabs Dependencies and Usages |
+| Mark elements as deprecated or as Breaking Change | View **JEAF**, tab Lifecycle; window **Model Lifecycle** lists all of them |
+| Generate code and see the result of a model change | **Run JEAF Generator** (Ctrl+Shift+X / ⌘⇧X): exports the XMI and builds the Maven projects of the Project Set |
+| Fix problems reported by JEAF Generator | Window **Check Results**, Select in Containment Tree |
+| Review or revert generated files | Window **Local Git Changes**, Revert ... → All generated files |
+| Plan changes | Stereotype «ToDo», window **ToDo** |
+| Work with Teamwork Cloud branches | Create Branch from trunk, window **Branches** |
 
 You can't change the model. MagicDraw holds the model (local `.mdzip` file or Teamwork Cloud project), the user makes
 the changes there. Describe the changes so that the user can carry them out step by step.
