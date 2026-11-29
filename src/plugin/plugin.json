@@ -1,5 +1,5 @@
 {
-  "name": "jeaf-modeling",
+  "name": "jeaf-modeling-skill",
   "displayName": "JEAF Modeling Skill",
   "version": "${project.version}",
   "description": "UML modeling in MagicDraw for JEAF Generator and JEAF Modeling Assistant: JMM stereotypes, check results, XMI export and, with permission, queries on the exported model.",

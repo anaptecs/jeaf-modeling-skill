@@ -98,7 +98,7 @@ class SkillStructureTest {
   @Test
   void pluginManifestNamesTheSkillAndItsIcon( ) throws IOException {
     String lManifest = Files.readString(Path.of("src/plugin/plugin.json"), StandardCharsets.UTF_8);
-    assertTrue(lManifest.contains("\"name\": \"jeaf-modeling\""), "plugin name");
+    assertTrue(lManifest.contains("\"name\": \"jeaf-modeling-skill\""), "plugin name");
     assertTrue(lManifest.contains("\"displayName\": \"JEAF Modeling Skill\""), "display name");
     Matcher lIcon = Pattern.compile("\"icon\": \"\\./([^\"]+)\"").matcher(lManifest);
     assertTrue(lIcon.find() && Files.exists(Path.of("src/plugin").resolve(lIcon.group(1))), "icon file");

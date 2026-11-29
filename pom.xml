@@ -156,12 +156,12 @@
 							<goal>single</goal>
 						</goals>
 						<configuration>
-							<!-- Contents of the ZIP: Claude plugin jeaf-modeling with the skill -->
+							<!-- Contents of the ZIP: Claude plugin jeaf-modeling-skill with the skill -->
 							<descriptors>
 								<descriptor>src/assembly/plugin.xml</descriptor>
 							</descriptors>
-							<!-- Name of the ZIP: jeaf-modeling-plugin-<version>.zip -->
-							<finalName>jeaf-modeling-plugin-${project.version}</finalName>
+							<!-- Name of the ZIP: jeaf-modeling-skill-plugin-<version>.zip -->
+							<finalName>jeaf-modeling-skill-plugin-${project.version}</finalName>
 							<!-- No suffix with the assembly id in the file name -->
 							<appendAssemblyId>false</appendAssemblyId>
 							<!-- Not attached to the Maven build, only uploaded to the GitHub release -->

@@ -9,7 +9,7 @@
 	<fileSets>
 		<fileSet>
 			<directory>jeaf-modeling-skill</directory>
-			<outputDirectory>jeaf-modeling/skills/jeaf-modeling-skill</outputDirectory>
+			<outputDirectory>jeaf-modeling-skill/skills/jeaf-modeling-skill</outputDirectory>
 			<excludes>
 				<exclude>**/.DS_Store</exclude>
 				<exclude>**/.claude/**</exclude>
@@ -18,14 +18,14 @@
 		</fileSet>
 		<fileSet>
 			<directory>${project.basedir}</directory>
-			<outputDirectory>jeaf-modeling</outputDirectory>
+			<outputDirectory>jeaf-modeling-skill</outputDirectory>
 			<includes>
 				<include>LICENSE</include>
 			</includes>
 		</fileSet>
 		<fileSet>
 			<directory>src/plugin</directory>
-			<outputDirectory>jeaf-modeling</outputDirectory>
+			<outputDirectory>jeaf-modeling-skill</outputDirectory>
 			<includes>
 				<include>icon.png</include>
 			</includes>
@@ -35,7 +35,7 @@
 		<!-- Manifest with the version of the project -->
 		<file>
 			<source>src/plugin/plugin.json</source>
-			<outputDirectory>jeaf-modeling/.claude-plugin</outputDirectory>
+			<outputDirectory>jeaf-modeling-skill/.claude-plugin</outputDirectory>
 			<filtered>true</filtered>
 		</file>
 	</files>
