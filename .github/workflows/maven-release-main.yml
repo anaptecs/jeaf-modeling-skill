@@ -52,6 +52,13 @@ jobs:
         git config --global user.email "jeaf@anaptecs.de"
         git config --global user.name "JEAF Development Team"
 
+    - name: Plugin version
+      # Users of the marketplace only get a new version of the plugin if its version changes.
+      run: |
+        jq --arg version "$RELEASE_VERSION" '.version = $version' plugin/.claude-plugin/plugin.json > plugin.json.tmp
+        mv plugin.json.tmp plugin/.claude-plugin/plugin.json
+        git commit -m "Plugin version $RELEASE_VERSION" plugin/.claude-plugin/plugin.json
+
     - name: Maven release
       run: mvn -Darguments="-Duser.country=DE -Duser.language=de -Duser.timezone=Europe/Berlin" -DreleaseVersion=$RELEASE_VERSION -Dtag=$TAG_NAME --batch-mode release:prepare release:perform
       env:

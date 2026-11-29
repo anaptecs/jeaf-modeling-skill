@@ -61,7 +61,7 @@
 
 	<build>
 		<!-- The script of the skill is compiled where it is shipped. -->
-		<sourceDirectory>jeaf-modeling-skill/scripts</sourceDirectory>
+		<sourceDirectory>plugin/skills/jeaf-modeling-skill/scripts</sourceDirectory>
 
 		<pluginManagement>
 			<plugins>

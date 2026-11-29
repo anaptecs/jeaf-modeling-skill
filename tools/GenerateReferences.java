@@ -138,7 +138,7 @@ public class GenerateReferences {
     Path lJmm = Path.of(lArgs.getOrDefault("--jmm", "../jeaf-generator-meta-model/jeaf-meta-model/xmi/JMM.profile.uml"));
     Path lMessages = Path.of(lArgs.getOrDefault("--messages",
         "../jeaf-generator-messages/jeaf-generator-messages/src-gen/main/resources/JEAFGeneratorMessages.xml"));
-    Path lSkill = Path.of(lArgs.getOrDefault("--skill", "jeaf-modeling-skill"));
+    Path lSkill = Path.of(lArgs.getOrDefault("--skill", "plugin/skills/jeaf-modeling-skill"));
     new GenerateReferences(lWebsite, lJmm, lMessages, lSkill.resolve("references")).run();
   }
 

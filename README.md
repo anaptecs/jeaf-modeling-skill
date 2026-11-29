@@ -18,23 +18,37 @@ assistant doesn't need access to the internet.
 
 ## Installation
 
+### Claude (claude.ai, Claude Desktop, Claude Code)
+
+This repository is a plugin marketplace. Add it once, then new versions of the plugin "JEAF Modeling Skill" come with
+every release.
+
+- **Claude app:** Customize → Plugins → Add → Add marketplace with `https://github.com/anaptecs/jeaf-modeling-skill`,
+  then install "JEAF Modeling Skill". Code execution has to be switched on under Settings → Capabilities.
+- **Claude Code:** `/plugin marketplace add anaptecs/jeaf-modeling-skill`, then
+  `/plugin install jeaf-modeling-skill@jeaf`. To get new versions automatically, switch on auto-update for the
+  marketplace `jeaf` under `/plugin` → Marketplaces.
+- **Team and Enterprise plans:** an owner can sync this repository for the whole organization; members then get every
+  new version without doing anything.
+
+Without the marketplace, upload `jeaf-modeling-skill-plugin-<version>.zip` from the [releases](../../releases) under
+Customize → Plugins → Add → Upload plugin. A plugin uploaded this way isn't updated; upload the next version again.
+
+### GitHub Copilot (VS Code, Visual Studio, JetBrains, Copilot CLI, Copilot cloud agent)
+
 Download `jeaf-modeling-skill-<version>.zip` from the [releases](../../releases) and unpack it, or copy the directory
-[`jeaf-modeling-skill`](jeaf-modeling-skill) of this repository. The directory must keep its name `jeaf-modeling-skill`.
+[`plugin/skills/jeaf-modeling-skill`](plugin/skills/jeaf-modeling-skill). The directory must keep its name.
 
-| Assistant | For one project (in the Git repository of the project) | For all your projects |
-| --- | --- | --- |
-| GitHub Copilot (VS Code, Visual Studio, JetBrains, Copilot CLI, Copilot cloud agent) | `.github/skills/jeaf-modeling-skill` | `~/.copilot/skills/jeaf-modeling-skill` |
-| Claude Code | `.claude/skills/jeaf-modeling-skill` | `~/.claude/skills/jeaf-modeling-skill` |
-| Claude (claude.ai, Claude Desktop) | | Upload `jeaf-modeling-skill-plugin-<version>.zip` under Customize → Plugins → Add → Upload plugin; it is shown as "JEAF Modeling Skill". Code execution has to be switched on under Settings → Capabilities. |
+| For one project (in the Git repository of the project) | For all your projects |
+| --- | --- |
+| `.github/skills/jeaf-modeling-skill` | `~/.copilot/skills/jeaf-modeling-skill` |
 
-For Claude the release also contains `jeaf-modeling-skill-plugin-<version>.zip`, a Claude plugin with the same skill.
-Uploading the skill ZIP under Customize → Skills works as well, but the skill is then shown as "Jeaf modeling skill".
+We recommend the project directory: committed to the project, the whole team uses the same version and gets new
+versions with Git. With GitHub CLI 2.90 or higher (`gh skill`, in preview) the skill can also be installed with
+`gh skill install anaptecs/jeaf-modeling-skill jeaf-modeling-skill` and updated with `gh skill update --all`.
 
-Copilot also reads skills from `.claude/skills`, so one copy in a project serves both. The assistant uses the skill
-automatically when a question is about modeling with JEAF; in VS Code `/skills` shows the installed skills.
-
-Skills in a project directory are shared with everyone who works on the project. Commit them if the whole team should
-use the same version.
+Copilot also reads skills from `.claude/skills`. The assistant uses the skill automatically when a question is about
+modeling with JEAF; in VS Code `/skills` shows the installed skills.
 
 ## Reading the model
 
@@ -53,16 +67,16 @@ JEAF model access: denied
 ```
 
 Reading the model needs Java 11 or higher: the skill queries the XMI files with
-[`scripts/ModelQuery.java`](jeaf-modeling-skill/scripts/ModelQuery.java), a single Java file without dependencies.
+[`scripts/ModelQuery.java`](plugin/skills/jeaf-modeling-skill/scripts/ModelQuery.java), a single Java file without dependencies.
 
 ## Versions
 
 The documentation in the skill reflects the JMM, JEAF Generator and JMA versions listed in
-[`references/versions.md`](jeaf-modeling-skill/references/versions.md). Update the skill when you update JEAF Generator.
+[`references/versions.md`](plugin/skills/jeaf-modeling-skill/references/versions.md). Update the skill when you update JEAF Generator.
 
 ## Maintenance
 
-The files in `jeaf-modeling-skill/references` are generated, except `uml-magicdraw.md`. Don't edit them; change the sources
+The files in `plugin/skills/jeaf-modeling-skill/references` are generated, except `uml-magicdraw.md`. Don't edit them; change the sources
 and generate again:
 
 | Source | Repository |
@@ -85,10 +99,13 @@ skill.
 
 `mvn clean install` compiles `ModelQuery.java` for Java 11, runs the tests (model queries against a small XMI model
 in `src/test/resources/model`, link conversion of the generator, structure and links of the skill directory) and
-builds `target/jeaf-modeling-skill-<version>.zip`.
+builds `target/jeaf-modeling-skill-<version>.zip` (the skill) and
+`target/jeaf-modeling-skill-plugin-<version>.zip` (the Claude plugin). The test cases for evaluations of the skill are
+in `evals/`.
 
-A release is started with the workflow **Maven Release Build** (release version and tag, e.g. `v1.0.0`). It tags the
-release, sets the next development version and creates a draft GitHub release with the ZIP. Write the release notes in
+A release is started with the workflow **Maven Release Build** (release version and tag, e.g. `v1.0.0`). It sets the
+version of the plugin, tags the release, sets the next development version and creates a draft GitHub release with
+both ZIPs. Write the release notes in
 the draft and publish it.
 
 ## License

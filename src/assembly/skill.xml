@@ -8,12 +8,11 @@
 	<includeBaseDirectory>false</includeBaseDirectory>
 	<fileSets>
 		<fileSet>
-			<directory>jeaf-modeling-skill</directory>
+			<directory>plugin/skills/jeaf-modeling-skill</directory>
 			<outputDirectory>jeaf-modeling-skill</outputDirectory>
 			<excludes>
 				<exclude>**/.DS_Store</exclude>
 				<exclude>**/.claude/**</exclude>
-				<exclude>evals/**</exclude>
 			</excludes>
 		</fileSet>
 		<fileSet>

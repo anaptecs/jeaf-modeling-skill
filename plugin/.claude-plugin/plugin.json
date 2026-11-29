@@ -1,7 +1,7 @@
 {
   "name": "jeaf-modeling-skill",
   "displayName": "JEAF Modeling Skill",
-  "version": "${project.version}",
+  "version": "1.0.0-SNAPSHOT",
   "description": "UML modeling in MagicDraw for JEAF Generator and JEAF Modeling Assistant: JMM stereotypes, check results, XMI export and, with permission, queries on the exported model.",
   "author": {
     "name": "anaptecs GmbH",
@@ -17,5 +17,8 @@
     "jeaf-generator",
     "modeling"
   ],
-  "icon": "./icon.png"
+  "icon": "./icon.png",
+  "documentationUrl": "https://github.com/anaptecs/jeaf-modeling-skill#readme",
+  "supportUrl": "https://github.com/anaptecs/jeaf-modeling-skill/issues",
+  "privacyPolicyUrl": "https://www.jeaf-generator.io/privacy/"
 }

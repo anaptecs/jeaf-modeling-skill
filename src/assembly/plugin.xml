@@ -4,39 +4,16 @@
 	<formats>
 		<format>zip</format>
 	</formats>
-	<!-- Claude plugin with the skill: shown with its display name "JEAF Modeling Skill" in the Claude app. -->
+	<!-- Claude plugin with the skill, the same content as the directory plugin that the marketplace refers to. -->
 	<includeBaseDirectory>false</includeBaseDirectory>
 	<fileSets>
 		<fileSet>
-			<directory>jeaf-modeling-skill</directory>
-			<outputDirectory>jeaf-modeling-skill/skills/jeaf-modeling-skill</outputDirectory>
+			<directory>plugin</directory>
+			<outputDirectory>jeaf-modeling-skill</outputDirectory>
 			<excludes>
 				<exclude>**/.DS_Store</exclude>
 				<exclude>**/.claude/**</exclude>
-				<exclude>evals/**</exclude>
 			</excludes>
 		</fileSet>
-		<fileSet>
-			<directory>${project.basedir}</directory>
-			<outputDirectory>jeaf-modeling-skill</outputDirectory>
-			<includes>
-				<include>LICENSE</include>
-			</includes>
-		</fileSet>
-		<fileSet>
-			<directory>src/plugin</directory>
-			<outputDirectory>jeaf-modeling-skill</outputDirectory>
-			<includes>
-				<include>icon.png</include>
-			</includes>
-		</fileSet>
 	</fileSets>
-	<files>
-		<!-- Manifest with the version of the project -->
-		<file>
-			<source>src/plugin/plugin.json</source>
-			<outputDirectory>jeaf-modeling-skill/.claude-plugin</outputDirectory>
-			<filtered>true</filtered>
-		</file>
-	</files>
 </assembly>
