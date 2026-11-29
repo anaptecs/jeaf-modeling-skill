@@ -1,6 +1,6 @@
 ---
 name: jeaf-modeling
-description: Helps with UML modeling in MagicDraw (Cameo Systems Modeler) for JEAF Generator and with the MagicDraw plugin JEAF Modeling Assistant (JMA). Use it for questions about UML and MagicDraw in general, about the stereotypes and tagged values of the JEAF Generator Meta Model (JMM, e.g. «ServiceObject», «RESTResource», «OpenAPI3Specification», «PersistentObject», Bean Validation), about how to model services, REST APIs, OpenAPI, POJOs, domain objects, persistence or Maven projects for JEAF Generator, about check results and error codes of JEAF Generator (e.g. [9219]), about the XMI export and the JEAF Generator Maven plugin, and about the functions of JMA. With the user's permission it can also read the exported XMI files of the model.
+description: Helps with UML modeling in MagicDraw for JEAF Generator and with the MagicDraw plugin JEAF Modeling Assistant (JMA). Use it for questions about UML and MagicDraw in general, about the stereotypes and tagged values of the JEAF Generator Meta Model (JMM, e.g. «ServiceObject», «RESTResource», «OpenAPI3Specification», «PersistentObject», Bean Validation), about how to model services, REST APIs, OpenAPI, POJOs, domain objects, persistence or Maven projects for JEAF Generator, about check results and error codes of JEAF Generator (e.g. [9219]), about the XMI export and the JEAF Generator Maven plugin, and about the functions of JMA. With the user's permission it can also read the exported XMI files of the model.
 license: Apache-2.0
 compatibility: Reading the model needs Java 11 or higher and a MagicDraw XMI export (Eclipse UML2 XMI) of the model.
 ---
@@ -19,7 +19,7 @@ general knowledge about them is often wrong. Load only the files you need.
 
 | Topic | File |
 | --- | --- |
-| UML and MagicDraw in general: model and diagrams, associations, multiplicities, profiles, used projects, Teamwork Cloud | [references/uml-magicdraw.md](references/uml-magicdraw.md) |
+| UML and MagicDraw in general: model and diagrams, finding elements, associations, multiplicities, profiles, used projects, Teamwork Cloud, with links to the official MagicDraw documentation | [references/uml-magicdraw.md](references/uml-magicdraw.md) |
 | All JMM stereotypes by topic with a short summary, start here for every stereotype question | [references/jmm/index.md](references/jmm/index.md) |
 | One stereotype: metaclasses it applies to, all tagged values with type, default and allowed values | `references/jmm/<Name>.md`, e.g. [references/jmm/RESTOperation.md](references/jmm/RESTOperation.md) |
 | How to model services and REST, POJOs, domain objects, Bean Validation, OpenAPI, object mappings, security roles, activities, components, persistence, user types, Maven projects | `references/how-tos/how-to-*.md` |
