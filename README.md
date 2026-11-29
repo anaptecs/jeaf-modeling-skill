@@ -86,3 +86,9 @@ the draft and publish it.
 ## License
 
 [Apache License 2.0](LICENSE)
+
+## Trademarks
+
+MagicDraw, Cameo, Teamwork Cloud, CATIA and No Magic are trademarks or registered trademarks of Dassault Systèmes or
+its subsidiaries. GitHub Copilot is a trademark of GitHub, Inc., Claude is a trademark of Anthropic PBC. This project is
+not affiliated with or endorsed by these companies.

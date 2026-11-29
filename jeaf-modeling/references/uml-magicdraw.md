@@ -8,6 +8,9 @@ MagicDraw is also sold as Cameo Systems Modeler and is part of the CATIA Magic /
 Systèmes. JEAF Modeling Assistant supports MagicDraw 2022x, 2024x and 2026x. Menu names change slightly between
 versions.
 
+MagicDraw, Cameo, Teamwork Cloud, CATIA and No Magic are trademarks or registered trademarks of Dassault Systèmes or
+its subsidiaries. This skill is not affiliated with or endorsed by Dassault Systèmes.
+
 ## Model and diagrams
 
 - The model is what JEAF Generator reads: the elements in the **containment tree** (packages, classes, interfaces,
