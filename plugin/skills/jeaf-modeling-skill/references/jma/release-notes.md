@@ -5,7 +5,7 @@
 
 What's new in each version of [JEAF Modeling Assistant](modeling-assistant.md). The latest version is always available via MagicDraw's Resource/Plugin Manager, see [Updates](getting-started.md#updates).
 
-## Version 1.7.0 (2026-11-27)
+## Version 1.8.0 (2026-11-30)
 
 ### New Features / Improvements
 
@@ -19,6 +19,8 @@ What's new in each version of [JEAF Modeling Assistant](modeling-assistant.md). 
   * **Compatibility groups and infos:** dates, validation groups and the linked elements.
   * **Tab Lifecycle:** alternate names, deprecation or breaking change with since and description, compatibility group.
   * All other elements show their package and documentation. Documentation in HTML is shown formatted, without scripts, images or links.
+
+* **Palette group JEAF in class diagrams**New group **JEAF** at the end of the palette of class diagrams. Its buttons create elements with their JMM stereotypes in one step: POJO only, OpenAPI Type, OpenAPI Data Type, Service («JEAFService» and «RESTResource»), Enumeration («JEAFEnumeration» and «OpenAPIEnumeration»), OpenAPI Spec, OpenAPI Tag, Template Binding («TemplateBindingMultiplicity») and OpenAPI Spec Reference, plus MagicDraw's Generalization and Dependency. Further settings are made in the view JEAF, see [Palette group JEAF](modeling-assistant.md#palette-group-jeaf).
 
 * **Check for Git updates before a run**Before a run, the Git repositories of the Project Set can be checked for new commits of their upstream branch. If there are any, the run can be cancelled to pull first, or continued with **Run Anyway**. Setting **Check for Git updates before a run** in `JEAF` → `Settings`: Never, Once per hour, Once per day (default).
 

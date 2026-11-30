@@ -971,3 +971,21 @@ allowedTypes and notAllowedTypes contain the fully qualified Java names of the t
 Message: «TypeRestriction» on '{0}' sets "allowSubtypes" to false without "allowedTypes". "allowSubtypes" has no effect on "notAllowedTypes".
 
 allowSubtypes only applies to allowedTypes. Types in notAllowedTypes are always matched using the exact runtime type.
+
+## 9225 TEMPLATE_BINDING_WITH_JAVA_CLASS_STEREOTYPE (Error)
+
+Message: Class '{0}' defines a template binding and must therefore not be {1}. Due to Java generics no class of its own is required.
+
+A class with a template binding binds the template parameters of a generic class to concrete types. In Java the generic class is used together with the concrete types, so no class of its own is generated. Stereotypes like «POJO» would generate one. For OpenAPI, where generics are not available, the class can be marked as «OpenAPIType».
+
+## 9226 TEMPLATE_BINDING_FOR_OPENAPI_DATA_TYPE (Error)
+
+Message: «OpenAPIDataType» '{0}' must not define a template binding.
+
+«OpenAPIDataType» does not support generics. Template bindings can only be used together with «OpenAPIType» or for Java generics without stereotype.
+
+## 9227 USES_DEPRECATED_ELEMENT (Error)
+
+Message: '{0}' is not deprecated, but uses deprecated {1} {2}.
+
+Elements that are not deprecated should not use deprecated elements, as these will be removed in the future. Either the element has to be deprecated as well or it has to use another element. Otherwise the generated code causes deprecation warnings of the Java compiler. Elements of a deprecated class or operation count as deprecated.

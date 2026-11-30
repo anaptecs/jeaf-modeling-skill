@@ -96,6 +96,27 @@ The dialog can be switched off with "Don't show this dialog on startup" or in th
 
 *(Image: [View JEAF with the content of an OpenAPI specification](https://www.jeaf-generator.io/images/jma_jeaf_openapi.png))*
 
+### Palette group JEAF
+
+Class diagrams have the group **JEAF** at the end of their palette. Its buttons create the typical elements of a JEAF model with their JMM stereotypes in one step; further settings are then made in the [JEAF View](#jeaf-view).
+
+| Button | Creates |
+| ------ | ------- |
+| POJO only | Class with «POJO» |
+| OpenAPI Type | Class with «POJO» and «OpenAPIType» |
+| OpenAPI Data Type | Class with «POJO» and «OpenAPIDataType» |
+| Service | Interface with «JEAFService» and «RESTResource» |
+| Enumeration | Enumeration with «JEAFEnumeration» and «OpenAPIEnumeration» |
+| OpenAPI Spec | Component with «OpenAPI3Specification» |
+| OpenAPI Tag | Component with «OpenAPITag» |
+| Generalization, Dependency | MagicDraw's own buttons |
+| Template Binding | Template binding with «TemplateBindingMultiplicity» |
+| OpenAPI Spec Reference | Dependency with «OpenAPISpecReference» |
+
+A button is disabled if the project doesn't use the JMM profile (or a version without the stereotype) and in read-only diagrams.
+
+*(Image: [Palette group JEAF in a class diagram](https://www.jeaf-generator.io/images/jma_palette.png))*
+
 ### Run JEAF Generator
 
 `JEAF` → `JEAF Generator` → `Run JEAF Generator` (**Ctrl+Shift+X** on Windows, **⌘⇧X** on macOS) or the button **Run** in the window **JEAF Generator** generates code from the model that is open in MagicDraw:

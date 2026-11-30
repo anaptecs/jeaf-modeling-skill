@@ -110,7 +110,9 @@ public class GenerateReferences {
       new String[] { "stereotypes (`?)«POJO»\\1, \\1«ServiceObject»\\1, \\1«DomainObject»\\1 or \\1«PersistentObject»\\1",
           "stereotype $1«POJO»$1" },
       new String[] { "stereotypes (`?)«POJO»\\1 (?:and|or) \\1«ServiceObject»\\1", "stereotype $1«POJO»$1" },
-      new String[] { "(`?)«POJO»\\1 (?:and / or|and|or|/) \\1«ServiceObject»\\1", "$1«POJO»$1" });
+      new String[] { "(`?)«POJO»\\1 (?:and / or|and|or|/) \\1«ServiceObject»\\1", "$1«POJO»$1" },
+      new String[] { "(`?)«POJO»\\1, \\1«ServiceObject»\\1, \\1«DomainObject»\\1, \\1«PersistentObject»\\1 or \\1«QueryObject»\\1",
+          "$1«POJO»$1" });
 
   // Check messages that only concern excluded stereotypes.
   static final Set<String> EXCLUDED_CHECKS = Set.of("9131", "9132", "9133", "9134", "9136", "9160");
@@ -137,7 +139,7 @@ public class GenerateReferences {
     Path lWebsite = Path.of(lArgs.getOrDefault("--website", "../jeaf-generator.io"));
     Path lJmm = Path.of(lArgs.getOrDefault("--jmm", "../jeaf-generator-meta-model/jeaf-meta-model/xmi/JMM.profile.uml"));
     Path lMessages = Path.of(lArgs.getOrDefault("--messages",
-        "../jeaf-generator-messages/jeaf-generator-messages/src-gen/main/resources/JEAFGeneratorMessages.xml"));
+        "../jeaf-generator/jeaf-generator-messages/src-gen/main/resources/JEAFGeneratorMessages.xml"));
     Path lSkill = Path.of(lArgs.getOrDefault("--skill", "plugin/skills/jeaf-modeling-skill"));
     new GenerateReferences(lWebsite, lJmm, lMessages, lSkill.resolve("references")).run();
   }

@@ -65,7 +65,9 @@ Rules for the content of answers:
 JMA is the MagicDraw plugin of JEAF (menu `JEAF`). Its view **JEAF** covers the important settings of JEAF modeling, so
 answers describe the settings through JMA first:
 
-1. Create the element in MagicDraw (containment tree or diagram) and draw the relations; that's plain MagicDraw.
+1. Create the element: in a class diagram with the **palette group JEAF**, which creates the typical JEAF elements with
+   their stereotypes in one step (e.g. POJO only, OpenAPI Type, Service, Enumeration, OpenAPI Spec), otherwise in the
+   containment tree. Draw the relations.
 2. Make the JEAF settings in the view JEAF (`JEAF` → `JEAF Generator` → `Open JEAF View`): stereotype, tagged values,
    validations, REST settings, OpenAPI content, lifecycle. Which settings the view covers is listed in
    [references/jma-usage.md](references/jma-usage.md), section "Modeling with the view JEAF".
@@ -80,6 +82,7 @@ window steps instead. How to use JMA step by step is in [references/jma-usage.md
 
 | Task | JMA function |
 | --- | --- |
+| Create classes, services, enumerations or OpenAPI specifications with their stereotypes | **Palette group JEAF** at the end of the palette of class diagrams |
 | Set the JEAF properties of a class, property, enumeration, interface, operation or parameter: stereotypes such as «POJO», «OpenAPIType», «RESTResource», tagged values, validations, multiplicity with the resulting Java declaration, documentation | View **JEAF** (`JEAF` → `JEAF Generator` → `Open JEAF View`): follows the selection and shows exactly these properties as a form |
 | Define the content of an OpenAPI specification (packages, REST resources, tags, dependent specifications) | View **JEAF** for the «OpenAPI3Specification», tabs Dependencies and Usages |
 | Mark elements as deprecated or as Breaking Change | View **JEAF**, tab Lifecycle; window **Model Lifecycle** lists all of them |

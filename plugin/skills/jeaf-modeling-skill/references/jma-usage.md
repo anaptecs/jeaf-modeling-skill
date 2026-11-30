@@ -1,6 +1,6 @@
 # Using JEAF Modeling Assistant (JMA)
 
-Task-oriented guide for JEAF Modeling Assistant 1.7.0, the MagicDraw plugin of JEAF. All functions are in the menu
+Task-oriented guide for JEAF Modeling Assistant 1.8.0, the MagicDraw plugin of JEAF. All functions are in the menu
 **`JEAF`** of MagicDraw's main menu bar, directly after `Collaborate`. The feature overview is in
 [jma/modeling-assistant.md](jma/modeling-assistant.md), all settings in [jma/getting-started.md](jma/getting-started.md),
 the changes per version in [jma/release-notes.md](jma/release-notes.md).
@@ -24,7 +24,7 @@ the changes per version in [jma/release-notes.md](jma/release-notes.md).
 | Feature group | Functions |
 | --- | --- |
 | Teamwork Cloud | Create Branch from trunk, window Branches, dialog Open Recent Projects |
-| JEAF Generator | Run JEAF Generator, windows Model Lifecycle and ToDo, view JEAF, Local Git Changes |
+| JEAF Generator | Run JEAF Generator, windows Model Lifecycle and ToDo, view JEAF, palette group JEAF, Local Git Changes |
 
 ## Setting up JEAF Generator for a model (once per model and machine)
 
@@ -54,7 +54,7 @@ the Git repositories of the Project Set and asks whether to run anyway if there 
 
 ## Daily workflow: from a model change to the generated code
 
-1. **Change the model** in MagicDraw, e.g. with the view JEAF (see below).
+1. **Change the model** in MagicDraw: new elements with the palette group JEAF, settings in the view JEAF (see below).
 2. **Run JEAF Generator:** `JEAF` → `JEAF Generator` → `Run JEAF Generator`, **Ctrl+Shift+X** (macOS **⌘⇧X**) or
    **Run** in the window JEAF Generator, with the Project Set selected left of Run. JMA exports the current model
    including uncommitted changes (once, as Eclipse UML2 v2.x XMI; the previous `*.uml` files in the export directory
@@ -75,6 +75,27 @@ the Git repositories of the Project Set and asks whether to run anyway if there 
    Diffs**, **Revert ...** with **All generated files** to throw away generated changes (added files are deleted),
    **Pull** (fast-forward only). Line-ending-only changes aren't listed.
 7. **Commit** the model in Teamwork Cloud and the code in Git as usual.
+
+## Creating elements with the palette group JEAF
+
+Class diagrams have the group **JEAF** at the end of their palette. Its buttons create the typical elements of a JEAF
+model with their JMM stereotypes in one step; the further settings are then made in the view JEAF.
+
+| Button | Creates |
+| --- | --- |
+| POJO only | Class with «POJO» |
+| OpenAPI Type | Class with «POJO» and «OpenAPIType» |
+| OpenAPI Data Type | Class with «POJO» and «OpenAPIDataType» |
+| Service | Interface with «JEAFService» and «RESTResource» |
+| Enumeration | Enumeration with «JEAFEnumeration» and «OpenAPIEnumeration» |
+| OpenAPI Spec | Component with «OpenAPI3Specification» |
+| OpenAPI Tag | Component with «OpenAPITag» |
+| Template Binding | Template binding with «TemplateBindingMultiplicity» |
+| OpenAPI Spec Reference | Dependency with «OpenAPISpecReference» |
+| Generalization, Dependency | MagicDraw's own relations |
+
+A button is disabled if the project doesn't contain its stereotypes (JMM profile missing or too old) or the diagram is
+read-only. Elements created in the containment tree get their stereotypes in the view JEAF instead.
 
 ## Modeling with the view JEAF
 

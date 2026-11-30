@@ -167,8 +167,6 @@ subsidiaries. This skill is not affiliated with or endorsed by Dassault Système
     `MyProfile::MyStereotype`), which affects custom templates that refer to them. JMM has no sub-packages and isn't
     affected.
   - JEAF Generator before 2.0.0 needs the v2.x export.
-  - Older pages of the documentation (e.g. [guidelines/magic-draw-xmi-export.md](guidelines/magic-draw-xmi-export.md))
-    still mention only v2.x.
 - With JMA, `Run JEAF Generator` exports the current state of the model (including uncommitted changes) as v2.x and runs
   the Maven builds in one step.
 - Details: [guidelines/magic-draw-xmi-export.md](guidelines/magic-draw-xmi-export.md),

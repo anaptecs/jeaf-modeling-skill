@@ -84,7 +84,7 @@ and generate again:
 | Source | Repository |
 | --- | --- |
 | JMM profile with the documentation of all stereotypes and tagged values | `jeaf-generator-meta-model`, file `jeaf-meta-model/xmi/JMM.profile.uml` |
-| Check messages and error codes | `jeaf-generator-messages`, file `JEAFGeneratorMessages.xml` |
+| Check messages and error codes | `jeaf-generator`, module `jeaf-generator-messages`, file `JEAFGeneratorMessages.xml` |
 | UML modeling guide, JMA documentation, Maven plugin configuration | `jeaf-generator.io` |
 
 With the three repositories checked out next to this one, run with JDK 17 or higher in the root of this repository:
