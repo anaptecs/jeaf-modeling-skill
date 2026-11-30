@@ -64,7 +64,7 @@ subsidiaries. This skill is not affiliated with or endorsed by Dassault Système
 ## Classes, attributes and operations
 
 - Every attribute, parameter and return value needs a **type**. Select it from the model or the used projects, e.g.
-  `String` of the Java profile (JEAF rule 1.5) or own classes and enumerations. Return type `void` is modeled
+  `String` or own classes and enumerations. Return type `void` is modeled
   explicitly with `void` of the UML standard profile (JEAF rule 1.1).
 - **Multiplicity** defines whether a value is optional (`0..1`), mandatory (`1`) or multi-valued (`0..*`, `1..*`).
   Multi-valued attributes and association ends become collections; the collection type follows from `Is Ordered` and
