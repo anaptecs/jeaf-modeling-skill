@@ -117,6 +117,9 @@ public class GenerateReferences {
   // Check messages that only concern excluded stereotypes.
   static final Set<String> EXCLUDED_CHECKS = Set.of("9131", "9132", "9133", "9134", "9136", "9160");
 
+  // Text of the error code page that marks a check as non-mandatory.
+  static final String NON_MANDATORY_MARKER = "Non-mandatory check";
+
   // Marker for links to excluded content: the link is replaced by its text.
   static final String EXCLUDED_LINK = "#excluded#";
 
@@ -808,6 +811,19 @@ public class GenerateReferences {
         .append("`## 9219`. `{0}`, `{1}` ... in the message are replaced by the affected model element and details.\n\n");
     lOut.append("Codes below 9100 are technical errors of JEAF Generator itself (files, templates, configuration), ")
         .append("codes from 9100 on are results of the model checks.\n\n");
+    lOut.append("Checks marked as non-mandatory can be switched off for single model elements in the configuration ")
+        .append("of the `jeaf-generator-maven-plugin` (parameter `nonMandatoryCheckExclusions`, see ")
+        .append("[generator/maven-plugin-configuration.md](generator/maven-plugin-configuration.md)). Built-in checks ")
+        .append("are referenced by their code, several codes are separated by `;` without spaces:\n\n")
+        .append("```xml\n<nonMandatoryCheckExclusions>\n  <nonMandatoryCheckExclusion>\n")
+        .append("    <modelElementName>com.acme.accounting.Account</modelElementName>\n")
+        .append("    <excludedChecks>9202;9211</excludedChecks>\n  </nonMandatoryCheckExclusion>\n")
+        .append("</nonMandatoryCheckExclusions>\n```\n\n")
+        .append("`modelElementName`: class, interface or package by its fully qualified name, property `FQN.property`, ")
+        .append("operation `FQN.operation()`, parameter `FQN.operation().parameter`, enumeration literal ")
+        .append("`FQN.literal`. Without `excludedChecks` the element is excluded from all non-mandatory checks; ")
+        .append("`disableAllNonMandatoryChecks` switches them off for the whole model. Fixing the model is preferable ")
+        .append("where possible.\n\n");
     lMessages.removeIf(m -> EXCLUDED_CHECKS.contains(m.getAttribute("messageID")));
     for (Element lMessage : lMessages) {
       String lId = lMessage.getAttribute("messageID");
@@ -822,6 +838,10 @@ public class GenerateReferences {
       String lExplanation = lExplanations.get(lId);
       if (lExplanation != null && !lExplanation.equals(lDescription)) {
         lOut.append("Explanation from the website: ").append(lExplanation).append("\n\n");
+      }
+      if ((lDescription + " " + lExplanation).contains(NON_MANDATORY_MARKER)) {
+        lOut.append("Exclude a single model element from this check: `<excludedChecks>").append(lId)
+            .append("</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).\n\n");
       }
     }
     write("checks.md", applyGlobalReplacements(lOut.toString()).strip() + "\n");

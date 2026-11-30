@@ -96,6 +96,16 @@ class SkillStructureTest {
   }
 
   @Test
+  void nonMandatoryChecksShowTheirExclusion( ) throws IOException {
+    String lChecks = Files.readString(SKILL.resolve("references/checks.md"), StandardCharsets.UTF_8);
+    assertTrue(lChecks.contains("<excludedChecks>9202;9211</excludedChecks>"), "exclusion snippet");
+    String lCheck9202 = lChecks.substring(lChecks.indexOf("## 9202 "), lChecks.indexOf("## 9203 "));
+    assertTrue(lCheck9202.contains("`<excludedChecks>9202</excludedChecks>`"), "exclusion of 9202");
+    String lCheck9219 = lChecks.substring(lChecks.indexOf("## 9219 "));
+    assertTrue(!lCheck9219.substring(0, lCheck9219.indexOf("\n## ")).contains("<excludedChecks>"), "9219 is mandatory");
+  }
+
+  @Test
   void pluginManifestNamesTheSkillAndItsIcon( ) throws IOException {
     String lManifest = Files.readString(Path.of("plugin/.claude-plugin/plugin.json"), StandardCharsets.UTF_8);
     assertTrue(lManifest.contains("\"name\": \"jeaf-modeling-skill\""), "plugin name");

@@ -71,7 +71,9 @@ Rules for the content of answers:
   generates from it, if the references say so.
 - **What does check 9xyz mean, how do I fix it?** Search `references/checks.md` for `## 9xyz`. Explain the cause in
   terms of the model and the fix in MagicDraw. With JMA, the window Check Results leads to the element (Select in
-  Containment Tree). If you may read the model, look at the affected element (see below).
+  Containment Tree). If you may read the model, look at the affected element (see below). If the user wants to keep
+  the model as it is and the check is non-mandatory, show the exclusion with `nonMandatoryCheckExclusions` as described
+  at the top of `references/checks.md`.
 - **Is this right? Review my model / element.** Compare with the stereotype files, the how-to and the mandatory rules
   of the modeling guidelines. Name concrete deviations and how to fix them; separate errors (mandatory rules, checks)
   from recommendations.

@@ -7,6 +7,19 @@ JEAF Generator reports problems of the UML model with a code, for example `[9219
 
 Codes below 9100 are technical errors of JEAF Generator itself (files, templates, configuration), codes from 9100 on are results of the model checks.
 
+Checks marked as non-mandatory can be switched off for single model elements in the configuration of the `jeaf-generator-maven-plugin` (parameter `nonMandatoryCheckExclusions`, see [generator/maven-plugin-configuration.md](generator/maven-plugin-configuration.md)). Built-in checks are referenced by their code, several codes are separated by `;` without spaces:
+
+```xml
+<nonMandatoryCheckExclusions>
+  <nonMandatoryCheckExclusion>
+    <modelElementName>com.acme.accounting.Account</modelElementName>
+    <excludedChecks>9202;9211</excludedChecks>
+  </nonMandatoryCheckExclusion>
+</nonMandatoryCheckExclusions>
+```
+
+`modelElementName`: class, interface or package by its fully qualified name, property `FQN.property`, operation `FQN.operation()`, parameter `FQN.operation().parameter`, enumeration literal `FQN.literal`. Without `excludedChecks` the element is excluded from all non-mandatory checks; `disableAllNonMandatoryChecks` switches them off for the whole model. Fixing the model is preferable where possible.
+
 ## 9000 STYLESHEET_NOT_AVAILABLE (Error)
 
 Message: XSLT style sheet '{0}' can not be found within the applications class path.
@@ -794,6 +807,8 @@ Deprecated types whose compatibility group does not belong to the OpenAPI valida
 
 Explanation from the website: Deprecated types whose compatibility group does not belong to the OpenAPI validation group are not part of OpenAPI specifications. If an element of an OpenAPI specification still references such a type, the specification would contain an unresolved reference.  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
 
+Exclude a single model element from this check: `<excludedChecks>9200</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
+
 ## 9201 REST_RESOURCE_PATH_AND_PREFIX (Error)
 
 Message: «RESTResource» '{0}' defines tagged values 'path' and 'operationPathPrefix'. Only one of them may be set.
@@ -801,6 +816,8 @@ Message: «RESTResource» '{0}' defines tagged values 'path' and 'operationPathP
 The path of the operations of a REST resource is either defined by tagged value `path` or by `operationPathPrefix`. Both must not be set at the same time.
 
 Explanation from the website: The path of the operations of a REST resource is either defined by tagged value `path` or by `operationPathPrefix`. Both must not be set at the same time.  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
+
+Exclude a single model element from this check: `<excludedChecks>9201</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
 
 ## 9202 CONFLICTING_OPENAPI_STEREOTYPES (Error)
 
@@ -810,6 +827,8 @@ Stereotypes «OpenAPIType», «OpenAPIDataType» and «BeanParam» define differ
 
 Explanation from the website: Stereotypes «OpenAPIType», «OpenAPIDataType» and «BeanParam» define different kinds of types. A class can only be one of them.  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
 
+Exclude a single model element from this check: `<excludedChecks>9202</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
+
 ## 9203 REST_PARAM_NOT_APPLICABLE (Error)
 
 Message: «{0}» '{1}' is only supported for parameters of a «RESTOperation» and properties of a «BeanParam».
@@ -817,6 +836,8 @@ Message: «{0}» '{1}' is only supported for parameters of a «RESTOperation» a
 Stereotypes «PathParam», «QueryParam», «HeaderParam» and «CookieParam» are only evaluated for parameters of a «RESTOperation» and properties of a «BeanParam». On other elements they have no effect.
 
 Explanation from the website: Stereotypes «PathParam», «QueryParam», «HeaderParam» and «CookieParam» are only evaluated for parameters of a «RESTOperation» and properties of a «BeanParam». On other elements they have no effect.  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
+
+Exclude a single model element from this check: `<excludedChecks>9203</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
 
 ## 9204 REST_OPERATION_WITHOUT_SERVICE (Error)
 
@@ -826,6 +847,8 @@ REST operations are generated based on the JEAF service they belong to. Therefor
 
 Explanation from the website: REST operations are generated based on the JEAF service they belong to. Therefore the interface that owns a «RESTOperation» has to be a «JEAFService».  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
 
+Exclude a single model element from this check: `<excludedChecks>9204</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
+
 ## 9205 REST_RESOURCE_WITHOUT_SERVICE (Error)
 
 Message: «RESTResource» '{0}' also has to be marked as «JEAFService».
@@ -833,6 +856,8 @@ Message: «RESTResource» '{0}' also has to be marked as «JEAFService».
 REST resources are generated based on the JEAF service they represent. Therefore each «RESTResource» also has to be marked as «JEAFService».
 
 Explanation from the website: REST resources are generated based on the JEAF service they represent. Therefore each «RESTResource» also has to be marked as «JEAFService».  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
+
+Exclude a single model element from this check: `<excludedChecks>9205</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
 
 ## 9206 BEAN_PARAM_WITHOUT_REST_PARAMS (Error)
 
@@ -842,6 +867,8 @@ A «BeanParam» groups path, query, header or cookie parameters of REST operatio
 
 Explanation from the website: A «BeanParam» groups path, query, header or cookie parameters of REST operations. If none of its properties is such a parameter, the bean parameter has no effect on the REST interface.  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
 
+Exclude a single model element from this check: `<excludedChecks>9206</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
+
 ## 9207 UNSUPPORTED_REST_PARAM_TYPE (Error)
 
 Message: «{0}» '{1}' uses type '{2}', which can't be used as REST parameter. Supported are basic types, enumerations, «OpenAPIDataType» and composite data types.
@@ -849,6 +876,8 @@ Message: «{0}» '{1}' uses type '{2}', which can't be used as REST parameter. S
 Path, query, header and cookie parameters are transferred as strings. Therefore only basic types, enumerations, «OpenAPIDataType» and composite data types can be used as their type.
 
 Explanation from the website: Path, query, header and cookie parameters are transferred as strings. Therefore only basic types, enumerations, «OpenAPIDataType» and composite data types can be used as their type.  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
+
+Exclude a single model element from this check: `<excludedChecks>9207</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
 
 ## 9208 DEFAULT_VALUE_FOR_MULTIVALUED_PROPERTY (Error)
 
@@ -858,6 +887,8 @@ JEAF Generator only supports default values for single-valued properties.
 
 Explanation from the website: JEAF Generator only supports default values for single-valued properties.  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
 
+Exclude a single model element from this check: `<excludedChecks>9208</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
+
 ## 9209 INVALID_DEFAULT_VALUE (Error)
 
 Message: Default value '{0}' of property '{1}' is not valid for type '{2}'.
@@ -865,6 +896,8 @@ Message: Default value '{0}' of property '{1}' is not valid for type '{2}'.
 The default value of a property has to match its type: numeric types require a valid number, booleans `true` or `false` and enumerations the name of one of their literals. Otherwise invalid code would be generated.
 
 Explanation from the website: The default value of a property has to match its type: numeric types require a valid number, booleans `true` or `false` and enumerations the name of one of their literals. Otherwise invalid code would be generated.  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
+
+Exclude a single model element from this check: `<excludedChecks>9209</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
 
 ## 9210 ENUM_SUBSET_WITHOUT_ENUMERATION (Error)
 
@@ -874,6 +907,8 @@ Stereotype «EnumSubset» restricts the allowed literals of an enumeration. It c
 
 Explanation from the website: Stereotype «EnumSubset» restricts the allowed literals of an enumeration. It can only be applied to properties and parameters whose type is an enumeration.  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
 
+Exclude a single model element from this check: `<excludedChecks>9210</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
+
 ## 9211 ABSTRACT_AND_FINAL_CLASS (Error)
 
 Message: Class '{0}' is abstract and final at the same time.
@@ -881,6 +916,8 @@ Message: Class '{0}' is abstract and final at the same time.
 An abstract class can not be instantiated and a final class (`isLeaf`) can not be extended. Therefore a class should not be both.
 
 Explanation from the website: An abstract class can not be instantiated and a final class (`isLeaf`) can not be extended. Therefore a class should not be both.  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
+
+Exclude a single model element from this check: `<excludedChecks>9211</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
 
 ## 9212 INVALID_VOID_TYPE (Error)
 
@@ -890,6 +927,8 @@ Operations without return value have to use type `void` of the MagicDraw profile
 
 Explanation from the website: Operations without return value have to use type `void` of the MagicDraw profile (`MagicDraw Profile.datatypes.void`). Other types named `void` are not recognized and would lead to invalid code.  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
 
+Exclude a single model element from this check: `<excludedChecks>9212</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
+
 ## 9213 VALIDATION_GROUP_IDENTIFIER_NOT_UNIQUE (Error)
 
 Message: «ValidationGroup» '{0}' uses identifier '{1}', which is also used by '{2}'.
@@ -897,6 +936,8 @@ Message: «ValidationGroup» '{0}' uses identifier '{1}', which is also used by 
 The identifiers of validation groups have to be unique within a UML model.
 
 Explanation from the website: The identifiers of validation groups have to be unique within a UML model.  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
+
+Exclude a single model element from this check: `<excludedChecks>9213</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
 
 ## 9214 MULTIPLE_OPENAPI_VALIDATION_GROUPS (Error)
 
@@ -906,6 +947,8 @@ Only one validation group can be used for OpenAPI specifications. Therefore tagg
 
 Explanation from the website: Only one validation group can be used for OpenAPI specifications. Therefore tagged value `openAPIValidationGroup` may only be set for one «ValidationGroup».  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
 
+Exclude a single model element from this check: `<excludedChecks>9214</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
+
 ## 9215 INVALID_FIRST_INCOMPATIBLE_VERSION (Error)
 
 Message: «FirstIncompatibleVersion» from '{0}' to '{1}' is only supported between two «CompatibilityInfo» elements.
@@ -914,6 +957,8 @@ Stereotype «FirstIncompatibleVersion» defines the first incompatible version b
 
 Explanation from the website: Stereotype «FirstIncompatibleVersion» defines the first incompatible version between two «CompatibilityInfo» elements. On other dependencies it has no effect.  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
 
+Exclude a single model element from this check: `<excludedChecks>9215</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
+
 ## 9216 ENUM_LITERAL_SLOT_WITHOUT_VALUE (Error)
 
 Message: Literal '{0}' of enumeration '{1}' does not define a value for '{2}'.
@@ -921,6 +966,8 @@ Message: Literal '{0}' of enumeration '{1}' does not define a value for '{2}'.
 If a literal of an enumeration defines a slot for an attribute, then the slot also has to define a value.
 
 Explanation from the website: If a literal of an enumeration defines a slot for an attribute, then the slot also has to define a value.  Non-mandatory check, can be disabled using `disableAllNonMandatoryChecks` or excluded for single model elements using `nonMandatoryCheckExclusions`.
+
+Exclude a single model element from this check: `<excludedChecks>9216</excludedChecks>` in its `nonMandatoryCheckExclusion` (see the top of this file).
 
 ## 9217 UNRESOLVED_OPENAPI_REFERENCE (Error)
 

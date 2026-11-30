@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: check-exclusion
+expected_outcome: |
+  9202 is non-mandatory: nonMandatoryCheckExclusion with modelElementName com.acme.catalog.Product and excludedChecks 9202 in the configuration of the jeaf-generator-maven-plugin; no fallback to excluding all checks.
