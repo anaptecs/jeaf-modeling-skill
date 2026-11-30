@@ -50,6 +50,14 @@ versions with Git. With GitHub CLI 2.90 or higher (`gh skill`, in preview) the s
 Copilot also reads skills from `.claude/skills`. The assistant uses the skill automatically when a question is about
 modeling with JEAF; in VS Code `/skills` shows the installed skills.
 
+## Choosing the AI model
+
+The skill works best with capable models. It was tested with Claude Opus 5.5 and Claude Sonnet 5.5, which used the
+skill for all test questions and answered them reliably. Small models such as Claude Haiku 5.5 sometimes answer from
+general knowledge without the skill or skip details; with them, ask for the skill explicitly ("use the JEAF modeling
+skill"). With
+GitHub Copilot, choose a comparable model in the model picker.
+
 ## Reading the model
 
 The assistant reads the model only if you allow it. It reads the XMI files that MagicDraw exports for JEAF Generator
