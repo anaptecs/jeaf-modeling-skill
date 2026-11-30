@@ -18,3 +18,5 @@ Type `String`, multiplicity `1`
 Optional location where the dependent specification is available. If the location is not defined then the referenced OpenAPI specification file is expected to be located in the same directory.
 
 It is also possible to define an external (public) URL.
+
+Default for all elements without a value in the model: parameter `openAPISpecReferenceDefaultLocation` of the `jeaf-generator-maven-plugin`, see [../generator/maven-plugin-configuration.md](../generator/maven-plugin-configuration.md).

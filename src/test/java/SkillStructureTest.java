@@ -106,6 +106,12 @@ class SkillStructureTest {
   }
 
   @Test
+  void taggedValuesNameTheirMavenDefault( ) throws IOException {
+    String lStereotype = Files.readString(SKILL.resolve("references/jmm/OpenAPISpecReference.md"), StandardCharsets.UTF_8);
+    assertTrue(lStereotype.contains("`openAPISpecReferenceDefaultLocation`"), "Maven default of location");
+  }
+
+  @Test
   void pluginManifestNamesTheSkillAndItsIcon( ) throws IOException {
     String lManifest = Files.readString(Path.of("plugin/.claude-plugin/plugin.json"), StandardCharsets.UTF_8);
     assertTrue(lManifest.contains("\"name\": \"jeaf-modeling-skill\""), "plugin name");

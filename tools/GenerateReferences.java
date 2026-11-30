@@ -570,6 +570,7 @@ public class GenerateReferences {
   }
 
   void writeJmm( Jmm pJmm ) throws IOException {
+    Map<String, String> lMavenDefaults = readMavenTagDefaults();
     for (Stereotype lStereotype : pJmm.stereotypes.values()) {
       if (EXCLUDED_STEREOTYPES.contains(lStereotype.name)) {
         continue;
@@ -600,6 +601,12 @@ public class GenerateReferences {
         lOut.append("## Tagged values\n\n");
         for (Tag lTag : lStereotype.tags) {
           appendTag(lOut, lTag, lUrl, lTarget);
+          String lParameter = lMavenDefaults.get(lStereotype.name + "." + lTag.name);
+          if (lParameter != null) {
+            lOut.append("Default for all elements without a value in the model: parameter `").append(lParameter)
+                .append("` of the `jeaf-generator-maven-plugin`, see ")
+                .append("[../generator/maven-plugin-configuration.md](../generator/maven-plugin-configuration.md).\n\n");
+          }
         }
       }
       List<String> lInherited = new ArrayList<>();
@@ -617,6 +624,26 @@ public class GenerateReferences {
       write(lTarget, applyGlobalReplacements(lOut.toString()).strip() + "\n");
     }
     writeJmmIndex(pJmm);
+  }
+
+  // Maven plugin parameters whose description refers to a tagged value as `Stereotype.tag`, key "Stereotype.tag".
+  Map<String, String> readMavenTagDefaults( ) throws IOException {
+    Map<String, String> lResult = new HashMap<>();
+    Path lPage = website.resolve("developer-guide/maven-plugin-configuration.md");
+    if (Files.exists(lPage)) {
+      Pattern lRow = Pattern.compile("^\\|\\s*`(\\w+)`\\s*\\|.*$");
+      Pattern lTagReference = Pattern.compile("`([A-Z]\\w+)\\.([a-z]\\w+)`");
+      for (String lLine : Files.readAllLines(lPage, StandardCharsets.UTF_8)) {
+        Matcher lMatcher = lRow.matcher(lLine);
+        if (lMatcher.matches()) {
+          Matcher lReference = lTagReference.matcher(lLine);
+          while (lReference.find()) {
+            lResult.put(lReference.group(1) + "." + lReference.group(2), lMatcher.group(1));
+          }
+        }
+      }
+    }
+    return lResult;
   }
 
   static List<String> included( List<String> pStereotypes ) {
