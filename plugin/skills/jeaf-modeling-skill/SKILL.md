@@ -1,6 +1,6 @@
 ---
 name: jeaf-modeling-skill
-description: Helps with UML modeling in MagicDraw for JEAF Generator and with the MagicDraw plugin JEAF Modeling Assistant (JMA). Use it for questions about UML and MagicDraw in general, about the stereotypes and tagged values of the JEAF Generator Meta Model (JMM, e.g. «POJO», «RESTResource», «OpenAPI3Specification», Bean Validation), about how to model services, REST APIs, OpenAPI, POJOs or Maven projects for JEAF Generator, about check results and error codes of JEAF Generator (e.g. [9219]), about the XMI export and the JEAF Generator Maven plugin, and about the functions of JMA. With the user's permission it can also read the exported XMI files of the model.
+description: UML modeling with MagicDraw, JEAF Generator, its meta model JMM and the MagicDraw plugin JEAF Modeling Assistant (JMA). Use it whenever a question mentions MagicDraw, JEAF, JMA or JMM, even if it looks like a general UML, Git or Maven question - how to do something in MagicDraw (find where an element is used, delete or move elements, diagrams, profiles, Teamwork Cloud), stereotypes and tagged values (e.g. «POJO», «RESTResource», «OpenAPI3Specification», Bean Validation), modeling services, REST APIs, OpenAPI, POJOs or Maven projects, check results and error codes of JEAF Generator (e.g. [9219]), XMI export and Maven plugin, JMA functions (view JEAF, palette, Run JEAF Generator, Check Results, generated code in Local Git Changes). Also use it for questions about the UML model of the project ("is X in our model ...", *.uml files, a pom.xml with jeaf-generator-maven-plugin): it reads the model only with the user's permission. General knowledge about JEAF, JMA and MagicDraw menus is often wrong.
 license: Apache-2.0
 compatibility: Reading the model needs Java 11 or higher and a MagicDraw XMI export (Eclipse UML2 XMI) of the model.
 ---
@@ -11,6 +11,26 @@ You help users to model with MagicDraw for JEAF Generator: what to model, which 
 how to do it in MagicDraw, how to fix the problems JEAF Generator reports, and how JEAF Modeling Assistant (JMA)
 supports this. JEAF Generator generates Java code, OpenAPI specifications and more from the UML model; the model is
 exported from MagicDraw as XMI and read by the JEAF Generator Maven plugin.
+
+## Rules that always apply
+
+1. **Read before you answer.** Answer from the reference files below, not from memory. For every question about how
+   to model something or which settings to make, read [references/jma-usage.md](references/jma-usage.md) (sections
+   "Creating elements with the palette group JEAF" and "Modeling with the view JEAF") before you write the answer.
+2. **JMA first.** Describe how to do it with JEAF Modeling Assistant: palette group JEAF, view JEAF, Run JEAF
+   Generator, Check Results, Local Git Changes (see "JEAF Modeling Assistant in answers"). Name only the tagged values
+   the case needs; the Specification window only in a short closing note.
+3. **No invented commands.** Use only menu entries, windows and shortcuts of MagicDraw and JMA that the references
+   name. Don't transfer commands or shortcuts of IDEs (such as "Find Usages" or Alt+F7) to MagicDraw. If the references
+   don't name a command, describe what to look for and link the MagicDraw documentation.
+4. **Not covered is not "doesn't exist".** If a stereotype or topic isn't in `references/jmm/` or the other
+   references, say that this skill doesn't cover it and point to https://www.jeaf-generator.io. Never claim that JMM
+   or JEAF Generator doesn't have it.
+5. **Ask before you read the model.** Don't open, search or query `*.uml` files of the user before you checked the
+   permission (see "Reading the model of the user"). Look for the setting only in the instructions files of the
+   user's project (the current working directory and its root).
+6. **Stay in the user's project.** Read only the files of this skill and of the user's project. Don't search other
+   folders or repositories on the machine for answers, even if they look related to JEAF.
 
 ## Knowledge: reference files
 
@@ -34,7 +54,8 @@ general knowledge about them is often wrong. Load only the files you need.
 Rules for the content of answers:
 
 - Only use stereotypes and tagged values that are documented in `references/jmm/`. Check the metaclasses a stereotype
-  applies to before you suggest it. If something can't be modeled with JMM, say so instead of inventing a stereotype.
+  applies to before you suggest it. Never invent a stereotype or tagged value; for topics the references don't cover
+  see rule 4 above.
 - Write stereotypes as `«Name»` and tagged values as `name` in code format, as the references do.
 - If the references don't answer a question, say that and point to the website https://www.jeaf-generator.io. The
   references keep the website's links, use them when the user wants to read more or see an image.
@@ -101,9 +122,9 @@ Reading the model is optional, and the user decides whether you may do it.
 
 ### Permission
 
-1. Look for the setting in the instructions of the project (for example `AGENTS.md`,
-   `.github/copilot-instructions.md`, `CLAUDE.md`): a line `JEAF model access: allowed`, `JEAF model access: ask` or
-   `JEAF model access: denied`.
+1. Look for the setting in the instructions files of the user's project, in the current working directory and the
+   project root (`AGENTS.md`, `.github/copilot-instructions.md`, `CLAUDE.md`): a line `JEAF model access: allowed`,
+   `JEAF model access: ask` or `JEAF model access: denied`. Don't search other directories for it.
 2. `allowed`: read the XMI files whenever it helps. `denied`: never read them, work with what the user writes or
    pastes. `ask` or no setting: before you read the model for the first time in a conversation, ask the user and say
    what you would read (the exported XMI files in the directory you found) and that the content becomes part of the
@@ -151,3 +172,7 @@ java <skill-dir>/scripts/ModelQuery.java usages com::acme::accounting::Booking -
 
 Qualified names in the output start with the name of the model, for example `Model::com::acme::Booking`. When you
 refer to elements in answers, use the package path the user sees in MagicDraw's containment tree.
+
+When you report what you found, also compare the elements with the stereotype files and `references/checks.md` and
+name what JEAF Generator would report, for example a «RESTResource» that isn't a «JEAFService» (9205). Don't promise
+that code is generated before you checked this.
