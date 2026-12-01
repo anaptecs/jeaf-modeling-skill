@@ -108,6 +108,14 @@ When a step leads through a JMA window, view or dialog, add the link to the matc
 `Screenshot: [View JEAF with the properties of a class](https://www.jeaf-generator.io/images/jma_jeaf_view.png)`.
 At most one link per window; don't invent screenshot URLs.
 
+**Highlighted screenshots (prototype):** for the screenshots in
+[screenshots/screenshots.json](screenshots/screenshots.json) (currently the window Branches) you can show the control
+of the step highlighted, if you can run Python 3. List the controls with
+`python3 <skill-dir>/scripts/highlight.py jma_branches.png --list`, then create the image with
+`python3 <skill-dir>/scripts/highlight.py jma_branches.png "Create Branch from trunk" --out <dir>`. Use as `<dir>` the
+directory whose files are shown to the user (in the Claude app usually `/mnt/user-data/outputs`) and show the created
+file (PNG, or SVG without Pillow) in the answer. If that isn't possible, use the link.
+
 | Task | JMA function |
 | --- | --- |
 | Create classes, services, enumerations or OpenAPI specifications with their stereotypes | **Palette group JEAF** at the end of the palette of class diagrams |

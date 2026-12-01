@@ -123,6 +123,27 @@ class SkillStructureTest {
   }
 
   @Test
+  void highlightedControlsLieWithinTheirScreenshot( ) throws IOException {
+    String lIndex = Files.readString(SKILL.resolve("screenshots/screenshots.json"), StandardCharsets.UTF_8);
+    java.util.regex.Matcher lScreenshot = java.util.regex.Pattern
+        .compile("\"([\\w.-]+\\.png)\"\\s*:\\s*\\{[^{]*?\"width\"\\s*:\\s*(\\d+),\\s*\"height\"\\s*:\\s*(\\d+)").matcher(lIndex);
+    int lCount = 0;
+    while (lScreenshot.find()) {
+      lCount++;
+      java.awt.image.BufferedImage lImage = javax.imageio.ImageIO.read(SKILL.resolve("screenshots/" + lScreenshot.group(1)).toFile());
+      assertTrue(lImage.getWidth() == Integer.parseInt(lScreenshot.group(2)), "width of " + lScreenshot.group(1));
+      assertTrue(lImage.getHeight() == Integer.parseInt(lScreenshot.group(3)), "height of " + lScreenshot.group(1));
+    }
+    assertTrue(lCount > 0, "screenshots");
+    java.util.regex.Matcher lBox = java.util.regex.Pattern.compile("\"box\"\\s*:\\s*\\[(\\d+), (\\d+), (\\d+), (\\d+)\\]").matcher(lIndex);
+    while (lBox.find()) {
+      int lRight = Integer.parseInt(lBox.group(1)) + Integer.parseInt(lBox.group(3));
+      int lBottom = Integer.parseInt(lBox.group(2)) + Integer.parseInt(lBox.group(4));
+      assertTrue(lRight <= 1750 && lBottom <= 983, "box " + lBox.group());
+    }
+  }
+
+  @Test
   void taggedValuesNameTheirMavenDefault( ) throws IOException {
     String lStereotype = Files.readString(SKILL.resolve("references/jmm/OpenAPISpecReference.md"), StandardCharsets.UTF_8);
     assertTrue(lStereotype.contains("`openAPISpecReferenceDefaultLocation`"), "Maven default of location");

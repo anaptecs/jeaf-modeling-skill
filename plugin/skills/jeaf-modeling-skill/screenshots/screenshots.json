@@ -1,0 +1,73 @@
+{
+  "jma_branches.png": {
+    "title": "Window Branches",
+    "url": "https://www.jeaf-generator.io/images/jma_branches.png",
+    "width": 1750,
+    "height": 983,
+    "elements": {
+      "Branches": {
+        "box": [
+          364,
+          2,
+          147,
+          36
+        ],
+        "description": "Tab of the window Branches"
+      },
+      "Create Branch from trunk": {
+        "box": [
+          14,
+          86,
+          308,
+          40
+        ],
+        "description": "Creates a new branch from trunk"
+      },
+      "Refresh": {
+        "box": [
+          332,
+          86,
+          100,
+          40
+        ],
+        "description": "Reloads the branches"
+      },
+      "Only active": {
+        "box": [
+          450,
+          86,
+          182,
+          40
+        ],
+        "description": "Shows only branches created or changed within the last 30 days (setting on page General)"
+      },
+      "Only mine": {
+        "box": [
+          652,
+          86,
+          172,
+          40
+        ],
+        "description": "Shows only branches you created or committed to"
+      },
+      "Search": {
+        "box": [
+          845,
+          86,
+          403,
+          42
+        ],
+        "description": "Search field that filters the list of branches"
+      },
+      "Branch list": {
+        "box": [
+          6,
+          142,
+          1738,
+          120
+        ],
+        "description": "Branches; context menu Open Branch, Show History, Show Branch Changes, Show Local Changes"
+      }
+    }
+  }
+}
