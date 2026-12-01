@@ -106,6 +106,23 @@ class SkillStructureTest {
   }
 
   @Test
+  void screenshotsExistOnTheWebsite( ) throws IOException {
+    String lUsage = Files.readString(SKILL.resolve("references/jma-usage.md"), StandardCharsets.UTF_8);
+    java.util.regex.Matcher lLink =
+        java.util.regex.Pattern.compile("https://www\\.jeaf-generator\\.io/(images/[\\w.-]+)").matcher(lUsage);
+    int lCount = 0;
+    while (lLink.find()) {
+      lCount++;
+      // Only checked if the website is checked out next to this repository.
+      Path lImage = Path.of("../jeaf-generator.io").resolve(lLink.group(1));
+      if (Files.isDirectory(Path.of("../jeaf-generator.io/images"))) {
+        assertTrue(Files.exists(lImage), "screenshot " + lImage);
+      }
+    }
+    assertTrue(lCount >= 18, "screenshot links");
+  }
+
+  @Test
   void taggedValuesNameTheirMavenDefault( ) throws IOException {
     String lStereotype = Files.readString(SKILL.resolve("references/jmm/OpenAPISpecReference.md"), StandardCharsets.UTF_8);
     assertTrue(lStereotype.contains("`openAPISpecReferenceDefaultLocation`"), "Maven default of location");

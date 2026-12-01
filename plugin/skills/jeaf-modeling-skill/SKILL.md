@@ -103,6 +103,11 @@ End with a short note of one or two sentences for users without JMA: the same se
 window (property `Applied Stereotype`, property group Tags). If the user says that they don't use JMA, describe the Specification
 window steps instead. How to use JMA step by step is in [references/jma-usage.md](references/jma-usage.md).
 
+When a step leads through a JMA window, view or dialog, add the link to the matching screenshot from
+[references/jma-usage.md](references/jma-usage.md), section "Screenshots", e.g.
+`Screenshot: [View JEAF with the properties of a class](https://www.jeaf-generator.io/images/jma_jeaf_view.png)`.
+At most one link per window; don't invent screenshot URLs.
+
 | Task | JMA function |
 | --- | --- |
 | Create classes, services, enumerations or OpenAPI specifications with their stereotypes | **Palette group JEAF** at the end of the palette of class diagrams |

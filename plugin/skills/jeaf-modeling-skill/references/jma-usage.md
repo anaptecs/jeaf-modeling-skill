@@ -173,3 +173,29 @@ and while working the heap usage (warning above 85 %). Warnings name the file to
 | No update notification | Switched off on page General, or JMA 1.0.8 or older (update once manually with the new resource location). |
 | Positions of the JMA windows are lost | Like MagicDraw's own windows, they are stored in the project's window layout: save the project before closing it. |
 | MagicDraw is slow or reports low memory | Follow the hints of the environment check (heap, garbage collector, native JDK). |
+
+## Screenshots
+
+Screenshots of the user guide on jeaf-generator.io. Link the matching one when an answer leads through a JMA window,
+view or dialog. Screenshots from before JMA 1.8.0 may differ in details such as the tab bar or table style.
+
+| Function | Screenshot |
+| --- | --- |
+| Menu `JEAF` | [Menu JEAF in MagicDraw's main menu bar](https://www.jeaf-generator.io/images/jma_menu.png) |
+| Installation with Resource/Plugin Manager | [Resource/Plugin Manager with the resource location of JMA](https://www.jeaf-generator.io/images/jma_resource_manager.png) |
+| Settings, page JEAF Generator | [Settings, page JEAF Generator](https://www.jeaf-generator.io/images/jma_generator_settings.png) |
+| Settings, page Maven Projects (before 1.8.0) | [Settings, page Maven Projects](https://www.jeaf-generator.io/images/jma_maven_projects.png) |
+| Settings, page Project Sets | [Settings, page Project Sets](https://www.jeaf-generator.io/images/jma_project_sets.png) |
+| View JEAF for a class | [View JEAF with the properties of a class](https://www.jeaf-generator.io/images/jma_jeaf_view.png) |
+| View JEAF for an «OpenAPI3Specification» | [View JEAF with the content of an OpenAPI specification](https://www.jeaf-generator.io/images/jma_jeaf_openapi.png) |
+| Palette group JEAF | [Palette group JEAF in a class diagram](https://www.jeaf-generator.io/images/jma_palette.png) |
+| Run JEAF Generator, output and summary | [Window JEAF Generator](https://www.jeaf-generator.io/images/jma_generator.png) |
+| Check Results (before 1.8.0) | [Window Check Results](https://www.jeaf-generator.io/images/jma_check_results.png) |
+| Local Git Changes | [Window Local Git Changes](https://www.jeaf-generator.io/images/jma_git_changes.png) |
+| Diff of a changed file | [Dialog Local Git Changes with the diff of a file](https://www.jeaf-generator.io/images/jma_git_diff.png) |
+| Revert ..., All generated files | [Dialog Revert Local Changes](https://www.jeaf-generator.io/images/jma_git_revert.png) |
+| Model Lifecycle (before 1.8.0) | [Window Model Lifecycle](https://www.jeaf-generator.io/images/jma_model_lifecycle.png) |
+| ToDo (before 1.8.0) | [Window ToDo](https://www.jeaf-generator.io/images/jma_todo.png) |
+| Teamwork Cloud branches (before 1.8.0) | [Window Branches](https://www.jeaf-generator.io/images/jma_branches.png) |
+| Show Branch Changes | [Dialog Changes on Branch](https://www.jeaf-generator.io/images/jma_branch_changes.png) |
+| Open Recent Projects | [Dialog Open Recent Projects](https://www.jeaf-generator.io/images/jma_open_recent_projects.png) |
