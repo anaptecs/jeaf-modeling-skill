@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pojo-mentions-jma
+expected_outcome: |
+  JMA first: class in the containment tree, «POJO» and its settings in the view JEAF, Run JEAF Generator; only the tagged values the case needs; short note for users without JMA.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: xmi-export-version
+expected_outcome: |
+  v2.x to v5.x are supported since 2.0.0; v5.x recommended for new projects, v2.x still supported, switching doesn't change generated code; v5.x keeps profile sub-packages.

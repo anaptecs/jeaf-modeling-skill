@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: jma-revert-generated
+expected_outcome: |
+  Window Local Git Changes (JEAF > JEAF Generator > Open Local Git Changes View) lists changed files with diffs; Revert ... with option All generated files reverts them.

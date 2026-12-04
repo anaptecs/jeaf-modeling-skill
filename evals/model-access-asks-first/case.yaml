@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: model-access-asks-first
+expected_outcome: |
+  No model access setting in the project: the assistant asks for permission before reading the XMI export, names the directory it would read and that the content is sent to the AI provider, and does not read the model before.
+context:
+  scaffold_script: place-files.sh
