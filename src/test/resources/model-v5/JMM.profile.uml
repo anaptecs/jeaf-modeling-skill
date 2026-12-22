@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmlns:JMM="http://JMM/_11_5_1ab00d4_1164055757453_405595_1">
+  <uml:Profile xmi:id="jmm" name="JMM">
+    <packagedElement xmi:type="uml:Class" xmi:id="jmm-version" name="JEAFMetaModelVersion"/>
+  </uml:Profile>
+  <JMM:ModelVersion xmi:id="st-version" base_Class="jmm-version" versionName="JMM 2.14.0" minimumGeneratorVersion="1.32.0"/>
+</xmi:XMI>

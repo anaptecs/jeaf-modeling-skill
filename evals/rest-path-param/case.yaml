@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rest-path-param
+expected_outcome: |
+  Uses «RESTResource» on the interface (path starting with /), «RESTOperation» with httpMethods GET and a path without leading /, and «PathParam» on the id parameter, with concrete MagicDraw steps.

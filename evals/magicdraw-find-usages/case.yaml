@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: magicdraw-find-usages
+expected_outcome: |
+  Go To > Usage in Diagrams (or Analyze > Go To > Usage in Diagrams) and Related Elements > Used by in the shortcut menu.

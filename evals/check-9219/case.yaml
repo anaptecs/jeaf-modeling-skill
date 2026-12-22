@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: check-9219
+expected_outcome: |
+  Explains that the package has dependencies from two «OpenAPI3Specification» components and that it is undefined where its types are generated; fix: keep the dependency of only one specification, optionally reference the other spec with «OpenAPISpecReference».

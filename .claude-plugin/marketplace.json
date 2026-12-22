@@ -1,0 +1,16 @@
+{
+  "name": "jeaf",
+  "owner": {
+    "name": "anaptecs GmbH",
+    "url": "https://www.anaptecs.de"
+  },
+  "description": "Plugins of JEAF for UML modeling with MagicDraw, JEAF Generator and JEAF Modeling Assistant.",
+  "plugins": [
+    {
+      "name": "jeaf-modeling-skill",
+      "source": "./plugin",
+      "description": "UML modeling in MagicDraw for JEAF Generator and JEAF Modeling Assistant: JMM stereotypes, check results, XMI export and, with permission, queries on the exported model.",
+      "category": "development"
+    }
+  ]
+}

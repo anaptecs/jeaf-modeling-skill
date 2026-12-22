@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://www.eclipse.org/uml2/2.0.0/UML" xmlns:JMM="http://JMM/_11_5_1ab00d4_1164055757453_405595_1">
+  <uml:Model xmi:id="model" name="Model">
+    <packagedElement xmi:type="uml:Package" xmi:id="pkg-acme" name="acme">
+      <packagedElement xmi:type="uml:Class" xmi:id="cls-booking" name="Booking">
+        <ownedComment xmi:id="doc-booking" body="A booking on an account." annotatedElement="cls-booking"/>
+        <ownedAttribute xmi:id="att-amount" name="amount" visibility="private">
+          <type xmi:type="uml:Class" href="Java_Library.uml#type-bigdecimal"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:id="att-text" name="text" visibility="private">
+          <type xmi:type="uml:Class" href="Java_Library.uml#type-string"/>
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="lower-text"/>
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls-base" name="BaseObject" isAbstract="true"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="cls-account" name="Account">
+        <generalization xmi:id="gen-account" general="cls-base"/>
+        <ownedAttribute xmi:id="att-bookings" name="bookings" visibility="private" type="cls-booking" association="assoc-bookings">
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="upper-bookings" value="*"/>
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="lower-bookings"/>
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="assoc-bookings" memberEnd="att-bookings end-account">
+        <ownedEnd xmi:id="end-account" type="cls-account" association="assoc-bookings"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="if-service" name="AccountService">
+        <ownedOperation xmi:id="op-book" name="book">
+          <ownedParameter xmi:id="par-booking" name="pBooking" type="cls-booking"/>
+          <ownedParameter xmi:id="par-return" name="" direction="return">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+          </ownedParameter>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Component" xmi:id="cmp-spec" name="AccountingAPI" clientDependency="dep-spec"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="dep-spec" client="cmp-spec" supplier="pkg-acme"/>
+      <packagedElement xmi:type="uml:Package" xmi:id="pkg-other" name="other">
+        <packagedElement xmi:type="uml:Class" xmi:id="cls-other-booking" name="Booking"/>
+      </packagedElement>
+    </packagedElement>
+  </uml:Model>
+  <JMM:ServiceObject xmi:id="st-booking" base_Class="cls-booking"/>
+  <JMM:Size xmi:id="st-text" base_Property="att-text" min="1" max="50"/>
+  <JMM:RESTResource xmi:id="st-service" base_Interface="if-service" path="/accounts">
+    <produces>APPLICATION_JSON</produces>
+  </JMM:RESTResource>
+  <JMM:RESTOperation xmi:id="st-book" base_Operation="op-book">
+    <httpMethods>POST</httpMethods>
+  </JMM:RESTOperation>
+  <JMM:OpenAPI3Specification xmi:id="st-spec" base_Component="cmp-spec" resourceName="accounting.yml"/>
+</xmi:XMI>

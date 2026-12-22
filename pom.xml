@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.anaptecs.jeaf</groupId>
+	<artifactId>jeaf-modeling-skill</artifactId>
+	<version>1.0.0-SNAPSHOT</version>
+	<!-- The only artifact is the ZIP of the skill (see maven-assembly-plugin), the phases are bound explicitly below. -->
+	<packaging>pom</packaging>
+	<name>JEAF Modeling Skill</name>
+	<description>Agent Skill for GitHub Copilot and Claude: UML modeling in MagicDraw for JEAF Generator and JEAF Modeling Assistant.</description>
+	<url>https://github.com/anaptecs/jeaf-modeling-skill</url>
+
+	<organization>
+		<name>anaptecs GmbH</name>
+		<url>https://www.anaptecs.de</url>
+	</organization>
+
+	<licenses>
+		<license>
+			<name>Apache License, Version 2.0</name>
+			<url>https://www.apache.org/licenses/LICENSE-2.0</url>
+		</license>
+	</licenses>
+
+	<scm>
+		<connection>scm:git:https://github.com/anaptecs/jeaf-modeling-skill.git</connection>
+		<developerConnection>scm:git:https://github.com/anaptecs/jeaf-modeling-skill.git</developerConnection>
+		<url>https://github.com/anaptecs/jeaf-modeling-skill</url>
+		<tag>HEAD</tag>
+	</scm>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+		<!-- ModelQuery.java runs on the Java of the user, Java 11 is the minimum the skill promises. -->
+		<maven.compiler.release>11</maven.compiler.release>
+		<!-- Tests and tools/GenerateReferences.java: JUnit 6 requires Java 17. -->
+		<maven.compiler.testRelease>17</maven.compiler.testRelease>
+
+		<maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
+		<maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+		<maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+		<maven-assembly-plugin.version>3.8.0</maven-assembly-plugin.version>
+		<maven-install-plugin.version>3.2.0</maven-install-plugin.version>
+		<maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
+		<maven-release-plugin.version>3.3.1</maven-release-plugin.version>
+		<build-helper-maven-plugin.version>3.6.1</build-helper-maven-plugin.version>
+		<junit.version>6.1.3</junit.version>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<version>${junit.version}</version>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<!-- The script of the skill is compiled where it is shipped. -->
+		<sourceDirectory>plugin/skills/jeaf-modeling-skill/scripts</sourceDirectory>
+
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-clean-plugin</artifactId>
+					<version>${maven-clean-plugin.version}</version>
+				</plugin>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-install-plugin</artifactId>
+					<version>${maven-install-plugin.version}</version>
+				</plugin>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-deploy-plugin</artifactId>
+					<version>${maven-deploy-plugin.version}</version>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+
+		<plugins>
+			<!-- Compiles tools/GenerateReferences.java with the tests, so that its link conversion can be tested. -->
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>build-helper-maven-plugin</artifactId>
+				<version>${build-helper-maven-plugin.version}</version>
+				<executions>
+					<execution>
+						<id>add-tools-source</id>
+						<phase>generate-test-sources</phase>
+						<goals>
+							<goal>add-test-source</goal>
+						</goals>
+						<configuration>
+							<!-- Directory of the generator of the reference files -->
+							<sources>
+								<source>tools</source>
+							</sources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>${maven-compiler-plugin.version}</version>
+				<executions>
+					<execution>
+						<id>compile</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>test-compile</id>
+						<phase>test-compile</phase>
+						<goals>
+							<goal>testCompile</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>${maven-surefire-plugin.version}</version>
+				<executions>
+					<execution>
+						<id>test</id>
+						<phase>test</phase>
+						<goals>
+							<goal>test</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
+			<!-- ZIP of the skill directory, attached to the GitHub release (see .github/workflows/maven-release-main.yml). -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-assembly-plugin</artifactId>
+				<version>${maven-assembly-plugin.version}</version>
+				<executions>
+					<execution>
+						<id>plugin-zip</id>
+						<phase>package</phase>
+						<goals>
+							<goal>single</goal>
+						</goals>
+						<configuration>
+							<!-- Contents of the ZIP: Claude plugin jeaf-modeling-skill with the skill -->
+							<descriptors>
+								<descriptor>src/assembly/plugin.xml</descriptor>
+							</descriptors>
+							<!-- Name of the ZIP: jeaf-modeling-skill-plugin-<version>.zip -->
+							<finalName>jeaf-modeling-skill-plugin-${project.version}</finalName>
+							<!-- No suffix with the assembly id in the file name -->
+							<appendAssemblyId>false</appendAssemblyId>
+							<!-- Not attached to the Maven build, only uploaded to the GitHub release -->
+							<attach>false</attach>
+						</configuration>
+					</execution>
+					<execution>
+						<id>skill-zip</id>
+						<phase>package</phase>
+						<goals>
+							<goal>single</goal>
+						</goals>
+						<configuration>
+							<!-- Contents of the ZIP: directory jeaf-modeling-skill -->
+							<descriptors>
+								<descriptor>src/assembly/skill.xml</descriptor>
+							</descriptors>
+							<!-- Name of the ZIP: jeaf-modeling-skill-<version>.zip -->
+							<finalName>${project.artifactId}-${project.version}</finalName>
+							<!-- No suffix with the assembly id in the file name -->
+							<appendAssemblyId>false</appendAssemblyId>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+			<!--
+				release:prepare sets the release version, tags and sets the next development version; release:perform only
+				builds the tag (goal verify), the release workflow attaches the ZIP to a GitHub release. No Maven Central.
+			-->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-release-plugin</artifactId>
+				<version>${maven-release-plugin.version}</version>
+				<configuration>
+					<!-- Tag of a release, e.g. v1.0.0 (the workflow passes the tag name explicitly) -->
+					<tagNameFormat>v@{project.version}</tagNameFormat>
+					<!-- Goals of release:perform: build and test the tagged version, no deployment -->
+					<goals>verify</goals>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>
